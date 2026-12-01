@@ -1,0 +1,10 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "token": "vs-northpark-session",
+  "role": "provider",
+  "name": "Northpark Spine Center",
+  "npi": "1194736256"
+ }
+}

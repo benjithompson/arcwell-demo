@@ -1,0 +1,389 @@
+{
+  "$comment": "The manifest of the Arcwell Health demo. Demo Control reads it (demo-control: control/demo_manifests.py) and draws the generic admin panels from it. control/ holds the diagram and the page module. No URL, key or token goes in this file: the repository is public.",
+  "id": "arcwell",
+  "name": "Arcwell Health",
+  "short": "Arcwell",
+  "order": 2,
+  "tagline": "Specialty health benefits: portals, EDI claims, provider payments",
+  "env": {
+    "flag": "--arcwell",
+    "stateKey": "ARCWELL",
+    "services": [
+      "arcwell-portal",
+      "arcwell-member",
+      "arcwell-provider",
+      "arcwell-claims",
+      "arcwell-payments",
+      "arcwell-partner-sim"
+    ],
+    "health": "/arcwell/api/v1/health",
+    "apiBase": "/arcwell/api/v1",
+    "links": [
+      {
+        "label": "Arcwell portal",
+        "path": "/arcwell/"
+      }
+    ],
+    "about": "The second app. Turn it on to test it in this environment. It shares the gateway and the data stores with DriveLink.",
+    "onConfirm": "This builds one image and starts 6 containers in this environment. The gateway restarts for a few seconds. It takes one to three minutes.",
+    "offConfirm": "The 6 Arcwell containers stop and the gateway drops the /arcwell routes. The Arcwell databases stay in Postgres.",
+    "seams": [
+      {
+        "key": "portalApi",
+        "flag": "--arcwell-portal-api",
+        "stateKey": "ARCWELL_PORTAL_API_MODE",
+        "default": "services",
+        "title": "Portal API",
+        "what": "What the member portal and the provider portal talk to.",
+        "why": "Switch it to virtual to test the portals before the back end is ready, or without the back end.",
+        "opts": [
+          {
+            "v": "services",
+            "name": "Real",
+            "desc": "portal-bff and the services behind it answer."
+          },
+          {
+            "v": "virtual",
+            "name": "Virtual",
+            "desc": "arcwell-portal-api answers with recorded data of the demo accounts.",
+            "vs": [
+              "portal-api"
+            ]
+          }
+        ],
+        "values": [
+          "services",
+          "virtual"
+        ]
+      },
+      {
+        "key": "partners",
+        "flag": "--arcwell-partners",
+        "stateKey": "ARCWELL_PARTNERS",
+        "default": "local",
+        "title": "Upstream dependencies",
+        "what": "Health plans, the NPI registry, the clearinghouse and the bank: systems of other companies that the services call.",
+        "why": "Their test systems are rare, slow or missing. Switch them to virtual to control their answers: errors, slow answers, edge cases.",
+        "opts": [
+          {
+            "v": "local",
+            "name": "Built-in stand-in",
+            "desc": "Simple fixed answers from a container in this environment."
+          },
+          {
+            "v": "virtual",
+            "name": "Virtual",
+            "desc": "arcwell-payer-eligibility, -npi-registry, -clearinghouse and -bank-ach answer.",
+            "vs": [
+              "payer",
+              "npi",
+              "clearinghouse",
+              "bank"
+            ]
+          }
+        ],
+        "values": [
+          "local",
+          "virtual"
+        ]
+      },
+      {
+        "key": "clinicalReview",
+        "flag": "--arcwell-clinical-review",
+        "stateKey": "ARCWELL_CLINICAL_REVIEW_MODE",
+        "default": "local",
+        "defaultFrom": "partners",
+        "title": "clinical-review-service",
+        "what": "An Arcwell service that is not built yet. claims-service calls it.",
+        "why": "Switch it to virtual to test claims that need a medical review before the Utilization Management team ships the service.",
+        "opts": [
+          {
+            "v": "local",
+            "name": "Built-in stand-in",
+            "desc": "Simple fixed answers from a container in this environment."
+          },
+          {
+            "v": "virtual",
+            "name": "Virtual",
+            "desc": "arcwell-clinical-review answers.",
+            "vs": [
+              "clinical-review"
+            ]
+          }
+        ],
+        "values": [
+          "local",
+          "virtual"
+        ]
+      }
+    ],
+    "compose": [
+      "../../platform/environments/compose.arcwell.yml"
+    ],
+    "vars": [
+      {
+        "key": "ARCWELL_PORTAL_API_VIRTUAL_URL",
+        "when": {
+          "portalApi": "virtual"
+        },
+        "secret": "ARCWELL_PORTAL_API_VS_URL",
+        "else": ""
+      },
+      {
+        "key": "ARCWELL_PAYER_BASE_URL",
+        "when": {
+          "partners": "virtual"
+        },
+        "secret": "ARCWELL_PAYER_VS_URL",
+        "else": "http://arcwell-partner-sim:8080"
+      },
+      {
+        "key": "ARCWELL_NPI_BASE_URL",
+        "when": {
+          "partners": "virtual"
+        },
+        "secret": "ARCWELL_NPI_VS_URL",
+        "else": "http://arcwell-partner-sim:8080"
+      },
+      {
+        "key": "ARCWELL_CLEARINGHOUSE_BASE_URL",
+        "when": {
+          "partners": "virtual"
+        },
+        "secret": "ARCWELL_CLEARINGHOUSE_VS_URL",
+        "else": "http://arcwell-partner-sim:8080"
+      },
+      {
+        "key": "ARCWELL_BANK_BASE_URL",
+        "when": {
+          "partners": "virtual"
+        },
+        "secret": "ARCWELL_BANK_VS_URL",
+        "else": "http://arcwell-partner-sim:8080"
+      },
+      {
+        "key": "ARCWELL_CLINICAL_REVIEW_URL",
+        "when": {
+          "clinicalReview": "virtual"
+        },
+        "secret": "ARCWELL_CLINICAL_REVIEW_VS_URL",
+        "else": "http://arcwell-partner-sim:8080"
+      }
+    ],
+    "summary": [
+      "  Arcwell Health  {gw}/arcwell/  (partners {seam:partners}, portal api {seam:portalApi})",
+      "    Member       maria.delgado@member.arcwell.test / demo-password",
+      "    Provider     frontdesk@harborview.provider.arcwell.test / demo-password"
+    ]
+  },
+  "virtualServices": [
+    {
+      "key": "portal-api",
+      "name": "arcwell-portal-api",
+      "id": 375016,
+      "node": "pvs",
+      "group": "Portal API",
+      "for": "The portal API /arcwell/api, for the member and provider portals",
+      "contract": "contracts/portal-api.openapi.json"
+    },
+    {
+      "key": "payer",
+      "name": "arcwell-payer-eligibility",
+      "id": 375015,
+      "node": "payer",
+      "group": "Partners",
+      "for": "The eligibility systems of the health plans",
+      "contract": "contracts/partners.openapi.json"
+    },
+    {
+      "key": "npi",
+      "name": "arcwell-npi-registry",
+      "id": 375014,
+      "node": "npi",
+      "group": "Partners",
+      "for": "The CMS NPI registry (NPPES)",
+      "contract": "contracts/partners.openapi.json"
+    },
+    {
+      "key": "clearinghouse",
+      "name": "arcwell-clearinghouse",
+      "id": 375013,
+      "node": "ch",
+      "group": "Partners",
+      "for": "The EDI clearinghouse (277CA and 835 delivery)",
+      "contract": "contracts/partners.openapi.json"
+    },
+    {
+      "key": "bank",
+      "name": "arcwell-bank-ach",
+      "id": 375011,
+      "node": "bank",
+      "group": "Partners",
+      "for": "The bank that sends the ACH payments",
+      "contract": "contracts/partners.openapi.json"
+    },
+    {
+      "key": "clinical-review",
+      "name": "arcwell-clinical-review",
+      "id": 375012,
+      "node": "rev",
+      "group": "Internal APIs",
+      "for": "clinical-review-service (in development)",
+      "contract": "contracts/partners.openapi.json"
+    }
+  ],
+  "tests": [
+    {
+      "key": "api",
+      "title": "API tests",
+      "type": "api",
+      "needs": "env",
+      "desc": "13 pytest checks through the gateway: sign-in, eligibility, adjudication, clinical review, duplicates, 837P and 270/271. Each test makes its own data pack.",
+      "run": [
+        "uv",
+        "run",
+        "--quiet",
+        "--with",
+        "pytest",
+        "--with",
+        "httpx",
+        "pytest",
+        "tests/api",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "envVars": {
+        "GATEWAY_URL": "{gateway}",
+        "TEST_DATA_KEY": "{testDataKey}"
+      },
+      "timeout": 600
+    },
+    {
+      "key": "edi",
+      "title": "EDI claims batch",
+      "type": "edi",
+      "needs": "env",
+      "button": "Send",
+      "desc": "Makes synthetic members and one 837P file, sends it like a clearinghouse, and reports the 999, the 277CA and the adjudication.",
+      "params": [
+        {
+          "key": "count",
+          "label": "Claims in the batch",
+          "options": [
+            "25",
+            "100",
+            "250"
+          ]
+        }
+      ],
+      "run": [
+        "{python}",
+        "tests/tools/edi_batch.py",
+        "--claims",
+        "{param:count}"
+      ],
+      "envVars": {
+        "GATEWAY_URL": "{gateway}",
+        "TEST_DATA_KEY": "{testDataKey}"
+      },
+      "timeout": 900
+    }
+  ],
+  "resets": [
+    {
+      "key": "pack",
+      "title": "Make a data pack",
+      "type": "pack",
+      "needs": "env",
+      "button": "Make",
+      "desc": "Synthetic, linked records for one test case. The log shows the member IDs and the sign-in of each member.",
+      "params": [
+        {
+          "key": "template",
+          "label": "Template",
+          "options": [
+            "active-member",
+            "medicare-fitness",
+            "near-visit-limit",
+            "terminated-coverage",
+            "not-yet-enrolled",
+            "edi-batch"
+          ]
+        }
+      ],
+      "run": [
+        "{python}",
+        "tests/tools/pack.py",
+        "{param:template}",
+        "--count",
+        "1"
+      ],
+      "envVars": {
+        "GATEWAY_URL": "{gateway}",
+        "TEST_DATA_KEY": "{testDataKey}"
+      },
+      "timeout": 300
+    }
+  ],
+  "dataTitle": "Test data",
+  "accounts": {
+    "title": "Demo accounts",
+    "note": "Synthetic data. The password of every account is demo-password.",
+    "rows": [
+      [
+        "Member · Medicare Advantage, fitness program",
+        "maria.delgado@member.arcwell.test"
+      ],
+      [
+        "Member · commercial PPO",
+        "daniel.kim@member.arcwell.test"
+      ],
+      [
+        "Member · coverage ended",
+        "robert.hayes@member.arcwell.test"
+      ],
+      [
+        "Provider · in network (chiropractic)",
+        "frontdesk@harborview.provider.arcwell.test"
+      ],
+      [
+        "Provider · out of network",
+        "admin@northpark.provider.arcwell.test"
+      ]
+    ]
+  },
+  "blazemeter": {
+    "project": 2618695,
+    "tests": [
+      {
+        "id": 16086137,
+        "name": "arcwell-claims-surge",
+        "title": "Claims surge load test",
+        "desc": "Clearinghouse 837P batches (5 users) and provider portal journeys (20 users) for 5 minutes. The engine runs on the private location next to the environment “drivelink”, so no tunnel is necessary. Script: demos/arcwell/tests/performance/claims-surge.yml.",
+        "why": "Start it in BlazeMeter, or with demos/arcwell/tests/performance/bzm.py run. It uses BlazeMeter engine time."
+      }
+    ]
+  },
+  "perfecto": {
+    "title": "AI tests of the portals",
+    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of drivelink-vs. Steps: demos/arcwell/tests/perfecto/scenarios.md.",
+    "suites": [
+      {
+        "id": 781,
+        "name": "Arcwell Health – Core"
+      },
+      {
+        "id": 782,
+        "name": "Arcwell Health – Smoke"
+      }
+    ],
+    "autonomous": "https://demo.autonomous-testing.perforce.com/application/466"
+  },
+  "control": {
+    "scripts": [
+      "control/map.js",
+      "control/module.js"
+    ]
+  }
+}

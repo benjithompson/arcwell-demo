@@ -1,0 +1,77 @@
+# Arcwell claims surge: clearinghouse batches and portal journeys at Monday-morning volume.
+# Taurus (bzt) file for BlazeMeter. Each URL is complete: Taurus cannot split a default-address that holds ${__P(...)}.
+# BlazeMeter test "arcwell-claims-surge" (16086137), project "Arcwell Health". bzm.py uploads this file with the target.
+#
+# Data: each iteration makes its own synthetic data pack (edi-batch) through the test data API, then sends that
+# pack's 837P file. So the members in the file always exist in the environment under test, and no two virtual
+# users share records. In BlazeMeter, BlazeMeter Test Data can generate the pack parameters instead.
+#
+# Properties (never commit their values):
+#   gateway_host, gateway_port, gateway_protocol   the public URL of the environment (platform/bin/env expose)
+#   test_data_key                                  platform/bin/env key --name <env>
+#
+#   bzt claims-surge.yml -o modules.jmeter.properties.gateway_host=localhost -o modules.jmeter.properties.gateway_port=18080 \
+#       -o modules.jmeter.properties.gateway_protocol=http -o modules.jmeter.properties.test_data_key=<key>
+execution:
+  - scenario: edi-batches
+    concurrency: 5
+    ramp-up: 1m
+    hold-for: 4m
+  - scenario: portal-journeys
+    concurrency: 20
+    ramp-up: 1m
+    hold-for: 4m
+
+scenarios:
+  edi-batches:
+    think-time: 5s
+    requests:
+      - label: Test data · edi-batch pack of 25 claims
+        url: ${__P(gateway_protocol,https)}://${__P(gateway_host)}:${__P(gateway_port,443)}/arcwell/qe/test-data/v1/packs
+        method: POST
+        headers: {Content-Type: application/json, X-Test-Data-Key: "${__P(test_data_key)}"}
+        body: '{"template": "edi-batch", "count": 25, "label": "claims-surge"}'
+        extract-jsonpath:
+          x12: {jsonpath: $.x12_837, default: NOT_FOUND}
+        assert:
+          - contains: ['"packId"']
+      - label: EDI · 837P batch from a clearinghouse
+        url: ${__P(gateway_protocol,https)}://${__P(gateway_host)}:${__P(gateway_port,443)}/arcwell/edi/837
+        method: POST
+        headers: {Content-Type: text/plain}
+        body: ${x12}
+        assert:
+          - contains: ['AK9*A']
+            subject: body
+            regexp: false
+
+  portal-journeys:
+    think-time: 3s
+    requests:
+      - label: Portal · provider sign-in
+        url: ${__P(gateway_protocol,https)}://${__P(gateway_host)}:${__P(gateway_port,443)}/arcwell/api/v1/session
+        method: POST
+        headers: {Content-Type: application/json}
+        body: '{"email": "frontdesk@harborview.provider.arcwell.test", "password": "demo-password", "role": "provider"}'
+        extract-jsonpath:
+          token: {jsonpath: $.token, default: NOT_FOUND}
+      - label: Portal · provider dashboard
+        url: ${__P(gateway_protocol,https)}://${__P(gateway_host)}:${__P(gateway_port,443)}/arcwell/api/v1/provider/overview
+        headers: {Authorization: "Bearer ${token}"}
+      - label: Portal · eligibility · health plan seam
+        url: ${__P(gateway_protocol,https)}://${__P(gateway_host)}:${__P(gateway_port,443)}/arcwell/api/v1/provider/eligibility
+        method: POST
+        headers: {Content-Type: application/json, Authorization: "Bearer ${token}"}
+        body: '{"memberId": "AW100000101", "lastName": "Delgado", "dateOfBirth": "1956-04-12"}'
+        assert:
+          - contains: ['"active":true']
+      - label: Portal · remittances 835
+        url: ${__P(gateway_protocol,https)}://${__P(gateway_host)}:${__P(gateway_port,443)}/arcwell/api/v1/provider/remittances
+        headers: {Authorization: "Bearer ${token}"}
+
+reporting:
+  - module: passfail
+    criteria:
+      - avg-rt of EDI · 837P batch from a clearinghouse>5s for 30s, stop as failed
+      - p90 of Portal · eligibility · health plan seam>800ms for 30s, continue as failed
+      - fail>2% for 30s, stop as failed

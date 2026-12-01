@@ -1,0 +1,13 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "iss": "arcwell-portal",
+  "sub": "AW100000101",
+  "role": "member",
+  "name": "Maria Delgado",
+  "iat": 1795219200,
+  "exp": 1893456000,
+  "memberId": "AW100000101"
+ }
+}

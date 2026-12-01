@@ -1,0 +1,28 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "found": true,
+  "active": false,
+  "covered": true,
+  "memberId": "AW100000103",
+  "subscriberId": "SHP660418228",
+  "firstName": "Robert",
+  "lastName": "Hayes",
+  "dateOfBirth": "1971-01-27",
+  "healthPlan": "Summit Health Plan",
+  "lineOfBusiness": "Commercial",
+  "planName": "Summit PPO · Musculoskeletal",
+  "serviceType": "chiropractic",
+  "serviceCode": "33",
+  "copay": 2000,
+  "visitsAllowed": 20,
+  "visitsUsed": 0,
+  "visitsRemaining": 20,
+  "reviewAfter": 6,
+  "effectiveDate": "2026-01-01",
+  "termDate": "2026-06-30",
+  "source": "health plan, real time",
+  "reason": "Coverage is not active on the date of service"
+ }
+}

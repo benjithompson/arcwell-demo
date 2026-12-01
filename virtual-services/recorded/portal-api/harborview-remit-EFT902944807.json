@@ -1,0 +1,178 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "id": "EFT902944807",
+  "run_id": "RUN26112326967",
+  "npi": "1648293011",
+  "practice": "Harborview Chiropractic",
+  "amount": 16700,
+  "claims": 5,
+  "trace": "1876793254",
+  "ach_id": "ACH1CF739F78E93",
+  "status": "SENT",
+  "era": "ISA*00*          *00*          *ZZ*ARCWELL        *ZZ*1648293011     *261123*2314*^*00501*000427771*0*T*:~GS*HP*ARCWELL*1648293011*20261123*2314*427771*X*005010X221A1~ST*835*0001*005010X221A1~BPR*I*167*C*ACH*CCP*01*121000358*DA*0001234567*1330000001**01*011000015*DA*0008293011*20261123~TRN*1*1876793254*1330000001~DTM*405*20261123~N1*PR*ARCWELL HEALTH~N3*PO BOX 509001~N4*SAN DIEGO*CA*92150~PER*BL*PROVIDER SERVICES*TE*8005550188~N1*PE*HARBORVIEW CHIROPRACTIC*XX*1648293011~LX*1~CLP*BL00001*1*60*30*15*12*CLM261123005873*11*1~NM1*QC*1*DELGADO*MARIA****MI*AW100000101~DTM*232*20260914~SVC*HC:98941*60*30**1~CAS*CO*45*15~CAS*PR*3*15~CLP*BL00002*1*60*30*15*12*CLM261123817426*11*1~NM1*QC*1*DELGADO*MARIA****MI*AW100000101~DTM*232*20260928~SVC*HC:98941*60*30**1~CAS*CO*45*15~CAS*PR*3*15~CLP*BL00003*1*105*60*15*12*CLM261123098972*11*1~NM1*QC*1*DELGADO*MARIA****MI*AW100000101~DTM*232*20261012~SVC*HC:98941*60*30**1~CAS*CO*45*15~CAS*PR*3*15~SVC*HC:97140*45*30**1~CAS*CO*45*15~CLP*BL00004*1*47*17*15*12*CLM261123122879*11*1~NM1*QC*1*DELGADO*MARIA****MI*AW100000101~DTM*232*20261026~SVC*HC:98940*47*17**1~CAS*CO*45*15~CAS*PR*3*15~CLP*BL00005*1*60*30*15*12*CLM261123693807*11*1~NM1*QC*1*DELGADO*MARIA****MI*AW100000101~DTM*232*20261109~SVC*HC:98941*60*30**1~CAS*CO*45*15~CAS*PR*3*15~SE*43*0001~GE*1*427771~IEA*1*000427771~",
+  "era_delivered": true,
+  "created_at": "2026-11-23T23:15:00.020034+00:00",
+  "error": null,
+  "eraParsed": {
+   "payment": {
+    "amount": 16700,
+    "method": "ACH",
+    "trace": "1876793254",
+    "payee": "HARBORVIEW CHIROPRACTIC",
+    "npi": "1648293011"
+   },
+   "claims": [
+    {
+     "pcn": "BL00001",
+     "status": "1",
+     "charge": 6000,
+     "paid": 3000,
+     "patientResp": 1500,
+     "claimId": "CLM261123005873",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 6000,
+       "paid": 3000,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 1500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 1500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "BL00002",
+     "status": "1",
+     "charge": 6000,
+     "paid": 3000,
+     "patientResp": 1500,
+     "claimId": "CLM261123817426",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 6000,
+       "paid": 3000,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 1500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 1500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "BL00003",
+     "status": "1",
+     "charge": 10500,
+     "paid": 6000,
+     "patientResp": 1500,
+     "claimId": "CLM261123098972",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 6000,
+       "paid": 3000,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 1500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 1500
+        }
+       ]
+      },
+      {
+       "cpt": "97140",
+       "charge": 4500,
+       "paid": 3000,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 1500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "BL00004",
+     "status": "1",
+     "charge": 4700,
+     "paid": 1700,
+     "patientResp": 1500,
+     "claimId": "CLM261123122879",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 4700,
+       "paid": 1700,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 1500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 1500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "BL00005",
+     "status": "1",
+     "charge": 6000,
+     "paid": 3000,
+     "patientResp": 1500,
+     "claimId": "CLM261123693807",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 6000,
+       "paid": 3000,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 1500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 1500
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "eraPretty": "ISA*00*          *00*          *ZZ*ARCWELL        *ZZ*1648293011     *261123*2314*^*00501*000427771*0*T*:~\nGS*HP*ARCWELL*1648293011*20261123*2314*427771*X*005010X221A1~\nST*835*0001*005010X221A1~\nBPR*I*167*C*ACH*CCP*01*121000358*DA*0001234567*1330000001**01*011000015*DA*0008293011*20261123~\nTRN*1*1876793254*1330000001~\nDTM*405*20261123~\nN1*PR*ARCWELL HEALTH~\nN3*PO BOX 509001~\nN4*SAN DIEGO*CA*92150~\nPER*BL*PROVIDER SERVICES*TE*8005550188~\nN1*PE*HARBORVIEW CHIROPRACTIC*XX*1648293011~\nLX*1~\nCLP*BL00001*1*60*30*15*12*CLM261123005873*11*1~\nNM1*QC*1*DELGADO*MARIA****MI*AW100000101~\nDTM*232*20260914~\nSVC*HC:98941*60*30**1~\nCAS*CO*45*15~\nCAS*PR*3*15~\nCLP*BL00002*1*60*30*15*12*CLM261123817426*11*1~\nNM1*QC*1*DELGADO*MARIA****MI*AW100000101~\nDTM*232*20260928~\nSVC*HC:98941*60*30**1~\nCAS*CO*45*15~\nCAS*PR*3*15~\nCLP*BL00003*1*105*60*15*12*CLM261123098972*11*1~\nNM1*QC*1*DELGADO*MARIA****MI*AW100000101~\nDTM*232*20261012~\nSVC*HC:98941*60*30**1~\nCAS*CO*45*15~\nCAS*PR*3*15~\nSVC*HC:97140*45*30**1~\nCAS*CO*45*15~\nCLP*BL00004*1*47*17*15*12*CLM261123122879*11*1~\nNM1*QC*1*DELGADO*MARIA****MI*AW100000101~\nDTM*232*20261026~\nSVC*HC:98940*47*17**1~\nCAS*CO*45*15~\nCAS*PR*3*15~\nCLP*BL00005*1*60*30*15*12*CLM261123693807*11*1~\nNM1*QC*1*DELGADO*MARIA****MI*AW100000101~\nDTM*232*20261109~\nSVC*HC:98941*60*30**1~\nCAS*CO*45*15~\nCAS*PR*3*15~\nSE*43*0001~\nGE*1*427771~\nIEA*1*000427771~\n"
+ }
+}

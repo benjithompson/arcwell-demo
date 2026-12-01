@@ -1,0 +1,64 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "centers": [
+   {
+    "id": "FC-1007",
+    "name": "La Mesa Senior Wellness",
+    "kind": "Standard",
+    "zip": "91942",
+    "city": "La Mesa"
+   },
+   {
+    "id": "FC-1004",
+    "name": "Chula Vista Community Gym",
+    "kind": "Standard",
+    "zip": "91910",
+    "city": "Chula Vista"
+   },
+   {
+    "id": "FC-1005",
+    "name": "Carlsbad Aquatic Center",
+    "kind": "Standard",
+    "zip": "92008",
+    "city": "Carlsbad"
+   },
+   {
+    "id": "FC-1008",
+    "name": "Desert Sun Fitness",
+    "kind": "Standard",
+    "zip": "85004",
+    "city": "Phoenix"
+   },
+   {
+    "id": "FC-1003",
+    "name": "Harbor Yoga Studio",
+    "kind": "Studio",
+    "zip": "92101",
+    "city": "San Diego"
+   },
+   {
+    "id": "FC-1001",
+    "name": "Mission Valley Fitness",
+    "kind": "Standard",
+    "zip": "92108",
+    "city": "San Diego"
+   },
+   {
+    "id": "FC-1006",
+    "name": "North Park Strength Lab",
+    "kind": "Premium",
+    "zip": "92104",
+    "city": "San Diego"
+   },
+   {
+    "id": "FC-1002",
+    "name": "Point Loma Athletic Club",
+    "kind": "Premium",
+    "zip": "92106",
+    "city": "San Diego"
+   }
+  ]
+ }
+}

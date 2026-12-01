@@ -1,0 +1,12 @@
+{
+ "status": 401,
+ "contentType": "application/problem+json",
+ "body": {
+  "type": "https://arcwell.test/problems/unauthorized",
+  "title": "Sign in first",
+  "status": 401,
+  "code": "UNAUTHORIZED",
+  "detail": "Sign in first",
+  "correlationId": "rec-1"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "claimId": "CLM261123481982",
+  "status": "PAID",
+  "provider": "Coastal Motion Physical Therapy",
+  "serviceDate": "2026-11-14",
+  "billed": 9100,
+  "allowed": 6100,
+  "planPaid": 4100,
+  "youOwe": 2000,
+  "lines": [
+   {
+    "cpt": "97110",
+    "paid": 1100,
+    "units": 1,
+    "charge": 4600,
+    "allowed": 3100,
+    "adjustments": [
+     {
+      "carc": "45",
+      "group": "CO",
+      "amount": 1500
+     },
+     {
+      "carc": "3",
+      "group": "PR",
+      "amount": 2000
+     }
+    ],
+    "description": "Therapeutic exercise, each 15 min"
+   },
+   {
+    "cpt": "97140",
+    "paid": 3000,
+    "units": 1,
+    "charge": 4500,
+    "allowed": 3000,
+    "adjustments": [
+     {
+      "carc": "45",
+      "group": "CO",
+      "amount": 1500
+     }
+    ],
+    "description": "Manual therapy techniques, each 15 min"
+   }
+  ],
+  "notes": [
+   {
+    "code": "CO-45",
+    "text": "Charge exceeds fee schedule maximum allowable",
+    "who": "The provider cannot bill you for this amount",
+    "amount": 1500
+   },
+   {
+    "code": "PR-3",
+    "text": "Co-payment amount",
+    "who": "You may owe this amount",
+    "amount": 2000
+   },
+   {
+    "code": "CO-45",
+    "text": "Charge exceeds fee schedule maximum allowable",
+    "who": "The provider cannot bill you for this amount",
+    "amount": 1500
+   }
+  ],
+  "reason": "",
+  "paymentId": "EFT751693345",
+  "paidDate": "2026-11-23",
+  "disclaimer": "This is not a bill."
+ }
+}

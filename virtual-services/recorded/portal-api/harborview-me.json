@@ -1,0 +1,13 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "iss": "arcwell-portal",
+  "sub": "1648293011",
+  "role": "provider",
+  "name": "Harborview Chiropractic",
+  "iat": 1795219200,
+  "exp": 1893456000,
+  "npi": "1648293011"
+ }
+}

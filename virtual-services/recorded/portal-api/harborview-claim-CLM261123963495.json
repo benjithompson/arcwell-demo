@@ -1,0 +1,88 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "id": "CLM261123963495",
+  "pcn": "P64969410",
+  "source": "portal",
+  "file_id": null,
+  "member_id": "AW100001127",
+  "member_first": "Luis",
+  "member_last": "Ortiz",
+  "member_dob": "2007-03-22",
+  "npi": "1648293011",
+  "practice": "Harborview Chiropractic",
+  "service_type": "chiropractic",
+  "service_date": "2026-11-23",
+  "diagnoses": [
+   "M99.03",
+   "M54.50"
+  ],
+  "lines": [
+   {
+    "cpt": "98941",
+    "paid": 2500,
+    "units": 1,
+    "charge": 6000,
+    "allowed": 4500,
+    "adjustments": [
+     {
+      "carc": "45",
+      "group": "CO",
+      "amount": 1500
+     },
+     {
+      "carc": "3",
+      "group": "PR",
+      "amount": 2000
+     }
+    ],
+    "description": "Chiropractic manipulative treatment, 3-4 regions"
+   }
+  ],
+  "charge": 6000,
+  "allowed": 4500,
+  "paid": 2500,
+  "patient_resp": 2000,
+  "status": "PAID",
+  "carc": null,
+  "reason": "",
+  "review_id": null,
+  "payment_id": "EFT133341209",
+  "paid_date": "2026-11-23",
+  "steps": [
+   {
+    "check": "Provider",
+    "detail": "Harborview Chiropractic is in network (Chiropractic)",
+    "result": "pass",
+    "dependency": "provider-service"
+   },
+   {
+    "check": "Coding",
+    "detail": "1 line(s), ICD-10 M99.03, M54.50",
+    "result": "pass",
+    "dependency": ""
+   },
+   {
+    "check": "Eligibility",
+    "detail": "Summit PPO · Musculoskeletal · Summit Health Plan · source: Arcwell enrollment (834)",
+    "result": "pass",
+    "dependency": "member-service"
+   },
+   {
+    "check": "Visit limit",
+    "detail": "Visit 1 of 20",
+    "result": "pass",
+    "dependency": ""
+   },
+   {
+    "check": "Pricing",
+    "detail": "Allowed $45.00 (fee schedule), copay $20.00, plan pays $25.00",
+    "result": "pass",
+    "dependency": ""
+   }
+  ],
+  "created_at": "2026-11-23T23:29:46.004768+00:00",
+  "adjudicated_at": "2026-11-23T23:29:46.004768+00:00"
+ }
+}

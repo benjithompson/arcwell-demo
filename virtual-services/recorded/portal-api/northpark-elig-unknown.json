@@ -1,0 +1,10 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "found": false,
+  "active": false,
+  "reason": "No member with this ID at Arcwell or at the health plan",
+  "source": "health plan"
+ }
+}

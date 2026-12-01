@@ -1,0 +1,58 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "id": "EFT543087401",
+  "run_id": "RUN26112322957",
+  "npi": "1648293011",
+  "practice": "Harborview Chiropractic",
+  "amount": 3000,
+  "claims": 1,
+  "trace": "5711083401",
+  "ach_id": "ACH6A3367115502",
+  "status": "SENT",
+  "era": "ISA*00*          *00*          *ZZ*ARCWELL        *ZZ*1648293011     *261123*2316*^*00501*000034161*0*T*:~GS*HP*ARCWELL*1648293011*20261123*2316*34161*X*005010X221A1~ST*835*0001*005010X221A1~BPR*I*30*C*ACH*CCP*01*121000358*DA*0001234567*1330000001**01*011000015*DA*0008293011*20261123~TRN*1*5711083401*1330000001~DTM*405*20261123~N1*PR*ARCWELL HEALTH~N3*PO BOX 509001~N4*SAN DIEGO*CA*92150~PER*BL*PROVIDER SERVICES*TE*8005550188~N1*PE*HARBORVIEW CHIROPRACTIC*XX*1648293011~LX*1~CLP*P52313395*1*60*30*15*12*CLM261123046668*11*1~NM1*QC*1*DELGADO*MARIA****MI*AW100000101~DTM*232*20261123~SVC*HC:98941*60*30**1~CAS*CO*45*15~CAS*PR*3*15~SE*17*0001~GE*1*34161~IEA*1*000034161~",
+  "era_delivered": true,
+  "created_at": "2026-11-23T23:16:30.153173+00:00",
+  "error": null,
+  "eraParsed": {
+   "payment": {
+    "amount": 3000,
+    "method": "ACH",
+    "trace": "5711083401",
+    "payee": "HARBORVIEW CHIROPRACTIC",
+    "npi": "1648293011"
+   },
+   "claims": [
+    {
+     "pcn": "P52313395",
+     "status": "1",
+     "charge": 6000,
+     "paid": 3000,
+     "patientResp": 1500,
+     "claimId": "CLM261123046668",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 6000,
+       "paid": 3000,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 1500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 1500
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "eraPretty": "ISA*00*          *00*          *ZZ*ARCWELL        *ZZ*1648293011     *261123*2316*^*00501*000034161*0*T*:~\nGS*HP*ARCWELL*1648293011*20261123*2316*34161*X*005010X221A1~\nST*835*0001*005010X221A1~\nBPR*I*30*C*ACH*CCP*01*121000358*DA*0001234567*1330000001**01*011000015*DA*0008293011*20261123~\nTRN*1*5711083401*1330000001~\nDTM*405*20261123~\nN1*PR*ARCWELL HEALTH~\nN3*PO BOX 509001~\nN4*SAN DIEGO*CA*92150~\nPER*BL*PROVIDER SERVICES*TE*8005550188~\nN1*PE*HARBORVIEW CHIROPRACTIC*XX*1648293011~\nLX*1~\nCLP*P52313395*1*60*30*15*12*CLM261123046668*11*1~\nNM1*QC*1*DELGADO*MARIA****MI*AW100000101~\nDTM*232*20261123~\nSVC*HC:98941*60*30**1~\nCAS*CO*45*15~\nCAS*PR*3*15~\nSE*17*0001~\nGE*1*34161~\nIEA*1*000034161~\n"
+ }
+}

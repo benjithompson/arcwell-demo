@@ -1,0 +1,131 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "member": {
+   "id": "AW100000102",
+   "subscriber_id": "SHP771203582",
+   "first": "Daniel",
+   "last": "Kim",
+   "dob": "1988-09-03",
+   "zip": "92103",
+   "email": "daniel.kim@member.arcwell.test",
+   "status": "active",
+   "health_plan": "Summit Health Plan",
+   "plan_name": "Summit PPO · Musculoskeletal",
+   "lob": "Commercial",
+   "effective": "2026-01-01",
+   "term_date": null
+  },
+  "benefits": {
+   "memberId": "AW100000102",
+   "healthPlan": "Summit Health Plan",
+   "planName": "Summit PPO · Musculoskeletal",
+   "lineOfBusiness": "Commercial",
+   "active": true,
+   "effectiveDate": "2026-01-01",
+   "termDate": null,
+   "benefits": [
+    {
+     "serviceType": "chiropractic",
+     "code": "33",
+     "label": "Chiropractic",
+     "covered": true,
+     "visitsAllowed": 20,
+     "visitsUsed": 0,
+     "visitsRemaining": 20,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    },
+    {
+     "serviceType": "physical_therapy",
+     "code": "PT",
+     "label": "Physical therapy",
+     "covered": true,
+     "visitsAllowed": 30,
+     "visitsUsed": 2,
+     "visitsRemaining": 28,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    },
+    {
+     "serviceType": "acupuncture",
+     "code": "1",
+     "label": "Acupuncture",
+     "covered": true,
+     "visitsAllowed": 12,
+     "visitsUsed": 0,
+     "visitsRemaining": 12,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    },
+    {
+     "serviceType": "massage_therapy",
+     "code": "1",
+     "label": "Therapeutic massage",
+     "covered": false,
+     "visitsAllowed": 0,
+     "visitsUsed": 0,
+     "visitsRemaining": 0,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    }
+   ],
+   "fitness": {
+    "eligible": false,
+    "enrollment": null
+   }
+  },
+  "recentClaims": [
+   {
+    "id": "CLM261123481982",
+    "pcn": "BL00007",
+    "source": "baseline",
+    "member_id": "AW100000102",
+    "member_first": "Daniel",
+    "member_last": "Kim",
+    "npi": "1729460380",
+    "practice": "Coastal Motion Physical Therapy",
+    "service_type": "physical_therapy",
+    "service_date": "2026-11-14",
+    "charge": 9100,
+    "allowed": 6100,
+    "paid": 4100,
+    "patient_resp": 2000,
+    "status": "PAID",
+    "carc": null,
+    "reason": "",
+    "payment_id": "EFT751693345",
+    "paid_date": "2026-11-23",
+    "created_at": "2026-11-23T23:14:34.637305+00:00"
+   },
+   {
+    "id": "CLM261123211734",
+    "pcn": "BL00006",
+    "source": "baseline",
+    "member_id": "AW100000102",
+    "member_first": "Daniel",
+    "member_last": "Kim",
+    "npi": "1729460380",
+    "practice": "Coastal Motion Physical Therapy",
+    "service_type": "physical_therapy",
+    "service_date": "2026-11-03",
+    "charge": 11700,
+    "allowed": 10200,
+    "paid": 8200,
+    "patient_resp": 2000,
+    "status": "PAID",
+    "carc": null,
+    "reason": "",
+    "payment_id": "EFT751693345",
+    "paid_date": "2026-11-23",
+    "created_at": "2026-11-23T23:14:34.631440+00:00"
+   }
+  ],
+  "fitnessCenter": null
+ }
+}

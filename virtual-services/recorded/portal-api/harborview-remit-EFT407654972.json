@@ -1,0 +1,706 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "id": "EFT407654972",
+  "run_id": "RUN26112380019",
+  "npi": "1648293011",
+  "practice": "Harborview Chiropractic",
+  "amount": 49500,
+  "claims": 25,
+  "trace": "7905831508",
+  "ach_id": "ACH95D55D65C067",
+  "status": "SENT",
+  "era": "ISA*00*          *00*          *ZZ*ARCWELL        *ZZ*1648293011     *261123*2326*^*00501*000131748*0*T*:~GS*HP*ARCWELL*1648293011*20261123*2326*131748*X*005010X221A1~ST*835*0001*005010X221A1~BPR*I*495*C*ACH*CCP*01*121000358*DA*0001234567*1330000001**01*011000015*DA*0008293011*20261123~TRN*1*7905831508*1330000001~DTM*405*20261123~N1*PR*ARCWELL HEALTH~N3*PO BOX 509001~N4*SAN DIEGO*CA*92150~PER*BL*PROVIDER SERVICES*TE*8005550188~N1*PE*HARBORVIEW CHIROPRACTIC*XX*1648293011~LX*1~CLP*25F6940001*1*57*12*20*12*CLM261123676038*11*1~NM1*QC*1*NOVAK*JAMES****MI*AW100001043~DTM*232*20261107~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940002*1*70*25*20*12*CLM261123470190*11*1~NM1*QC*1*NOVAK*JAMES****MI*AW100001044~DTM*232*20261114~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940003*1*70*25*20*12*CLM261123733398*11*1~NM1*QC*1*LINDQVIST*PRIYA****MI*AW100001045~DTM*232*20261117~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940004*1*70*25*20*12*CLM261123299235*11*1~NM1*QC*1*VEGA*PRIYA****MI*AW100001046~DTM*232*20261108~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940005*1*70*25*20*12*CLM261123712077*11*1~NM1*QC*1*SILVA*LINDA****MI*AW100001047~DTM*232*20261111~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940006*1*70*25*20*12*CLM261123895576*11*1~NM1*QC*1*SATO*PAUL****MI*AW100001048~DTM*232*20261116~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940007*1*70*25*20*12*CLM261123580258*11*1~NM1*QC*1*OKAFOR*ANA****MI*AW100001049~DTM*232*20261111~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940008*1*57*12*20*12*CLM261123853341*11*1~NM1*QC*1*HAYES*MEI****MI*AW100001050~DTM*232*20261116~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940009*1*57*12*20*12*CLM261123508552*11*1~NM1*QC*1*BENNETT*FATIMA****MI*AW100001051~DTM*232*20261121~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940010*1*70*25*20*12*CLM261123216352*11*1~NM1*QC*1*HAYES*JOAN****MI*AW100001052~DTM*232*20261118~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940011*1*57*12*20*12*CLM261123417465*11*1~NM1*QC*1*SATO*DIANE****MI*AW100001053~DTM*232*20261106~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940012*1*70*25*20*12*CLM261123827626*11*1~NM1*QC*1*IBRAHIM*HANNAH****MI*AW100001054~DTM*232*20261122~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940013*1*57*12*20*12*CLM261123394326*11*1~NM1*QC*1*PATEL*FATIMA****MI*AW100001055~DTM*232*20261106~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940014*1*70*25*20*12*CLM261123807068*11*1~NM1*QC*1*CAMPBELL*PATRICIA****MI*AW100001056~DTM*232*20261119~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940015*1*70*25*20*12*CLM261123683322*11*1~NM1*QC*1*NGUYEN*AIKO****MI*AW100001057~DTM*232*20261119~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940016*1*70*25*20*12*CLM261123648491*11*1~NM1*QC*1*OKAFOR*RUTH****MI*AW100001058~DTM*232*20261110~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940017*1*70*25*20*12*CLM261123217658*11*1~NM1*QC*1*BROOKS*MARIA****MI*AW100001059~DTM*232*20261105~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940018*1*70*25*20*12*CLM261123745046*11*1~NM1*QC*1*VEGA*MEI****MI*AW100001060~DTM*232*20261117~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940019*1*57*12*20*12*CLM261123566893*11*1~NM1*QC*1*OKAFOR*HENRY****MI*AW100001061~DTM*232*20261115~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940020*1*57*12*20*12*CLM261123728301*11*1~NM1*QC*1*DUARTE*ROSA****MI*AW100001062~DTM*232*20261111~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940021*1*57*12*20*12*CLM261123476868*11*1~NM1*QC*1*MORALES*ANA****MI*AW100001063~DTM*232*20261108~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940022*1*57*12*20*12*CLM261123331700*11*1~NM1*QC*1*CAMPBELL*ROBERT****MI*AW100001064~DTM*232*20261108~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940023*1*70*25*20*12*CLM261123776547*11*1~NM1*QC*1*KIM*PAUL****MI*AW100001065~DTM*232*20261113~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940024*1*70*25*20*12*CLM261123530281*11*1~NM1*QC*1*NGUYEN*JOAN****MI*AW100001066~DTM*232*20261104~SVC*HC:98941*70*25**1~CAS*CO*45*25~CAS*PR*3*20~CLP*25F6940025*1*57*12*20*12*CLM261123435288*11*1~NM1*QC*1*VEGA*FATIMA****MI*AW100001067~DTM*232*20261105~SVC*HC:98940*57*12**1~CAS*CO*45*25~CAS*PR*3*20~SE*161*0001~GE*1*131748~IEA*1*000131748~",
+  "era_delivered": true,
+  "created_at": "2026-11-23T23:26:50.735294+00:00",
+  "error": null,
+  "eraParsed": {
+   "payment": {
+    "amount": 49500,
+    "method": "ACH",
+    "trace": "7905831508",
+    "payee": "HARBORVIEW CHIROPRACTIC",
+    "npi": "1648293011"
+   },
+   "claims": [
+    {
+     "pcn": "25F6940001",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123676038",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940002",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123470190",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940003",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123733398",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940004",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123299235",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940005",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123712077",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940006",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123895576",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940007",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123580258",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940008",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123853341",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940009",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123508552",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940010",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123216352",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940011",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123417465",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940012",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123827626",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940013",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123394326",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940014",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123807068",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940015",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123683322",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940016",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123648491",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940017",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123217658",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940018",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123745046",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940019",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123566893",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940020",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123728301",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940021",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123476868",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940022",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123331700",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940023",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123776547",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940024",
+     "status": "1",
+     "charge": 7000,
+     "paid": 2500,
+     "patientResp": 2000,
+     "claimId": "CLM261123530281",
+     "lines": [
+      {
+       "cpt": "98941",
+       "charge": 7000,
+       "paid": 2500,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pcn": "25F6940025",
+     "status": "1",
+     "charge": 5700,
+     "paid": 1200,
+     "patientResp": 2000,
+     "claimId": "CLM261123435288",
+     "lines": [
+      {
+       "cpt": "98940",
+       "charge": 5700,
+       "paid": 1200,
+       "adjustments": [
+        {
+         "group": "CO",
+         "carc": "45",
+         "amount": 2500
+        },
+        {
+         "group": "PR",
+         "carc": "3",
+         "amount": 2000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "eraPretty": "ISA*00*          *00*          *ZZ*ARCWELL        *ZZ*1648293011     *261123*2326*^*00501*000131748*0*T*:~\nGS*HP*ARCWELL*1648293011*20261123*2326*131748*X*005010X221A1~\nST*835*0001*005010X221A1~\nBPR*I*495*C*ACH*CCP*01*121000358*DA*0001234567*1330000001**01*011000015*DA*0008293011*20261123~\nTRN*1*7905831508*1330000001~\nDTM*405*20261123~\nN1*PR*ARCWELL HEALTH~\nN3*PO BOX 509001~\nN4*SAN DIEGO*CA*92150~\nPER*BL*PROVIDER SERVICES*TE*8005550188~\nN1*PE*HARBORVIEW CHIROPRACTIC*XX*1648293011~\nLX*1~\nCLP*25F6940001*1*57*12*20*12*CLM261123676038*11*1~\nNM1*QC*1*NOVAK*JAMES****MI*AW100001043~\nDTM*232*20261107~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940002*1*70*25*20*12*CLM261123470190*11*1~\nNM1*QC*1*NOVAK*JAMES****MI*AW100001044~\nDTM*232*20261114~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940003*1*70*25*20*12*CLM261123733398*11*1~\nNM1*QC*1*LINDQVIST*PRIYA****MI*AW100001045~\nDTM*232*20261117~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940004*1*70*25*20*12*CLM261123299235*11*1~\nNM1*QC*1*VEGA*PRIYA****MI*AW100001046~\nDTM*232*20261108~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940005*1*70*25*20*12*CLM261123712077*11*1~\nNM1*QC*1*SILVA*LINDA****MI*AW100001047~\nDTM*232*20261111~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940006*1*70*25*20*12*CLM261123895576*11*1~\nNM1*QC*1*SATO*PAUL****MI*AW100001048~\nDTM*232*20261116~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940007*1*70*25*20*12*CLM261123580258*11*1~\nNM1*QC*1*OKAFOR*ANA****MI*AW100001049~\nDTM*232*20261111~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940008*1*57*12*20*12*CLM261123853341*11*1~\nNM1*QC*1*HAYES*MEI****MI*AW100001050~\nDTM*232*20261116~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940009*1*57*12*20*12*CLM261123508552*11*1~\nNM1*QC*1*BENNETT*FATIMA****MI*AW100001051~\nDTM*232*20261121~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940010*1*70*25*20*12*CLM261123216352*11*1~\nNM1*QC*1*HAYES*JOAN****MI*AW100001052~\nDTM*232*20261118~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940011*1*57*12*20*12*CLM261123417465*11*1~\nNM1*QC*1*SATO*DIANE****MI*AW100001053~\nDTM*232*20261106~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940012*1*70*25*20*12*CLM261123827626*11*1~\nNM1*QC*1*IBRAHIM*HANNAH****MI*AW100001054~\nDTM*232*20261122~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940013*1*57*12*20*12*CLM261123394326*11*1~\nNM1*QC*1*PATEL*FATIMA****MI*AW100001055~\nDTM*232*20261106~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940014*1*70*25*20*12*CLM261123807068*11*1~\nNM1*QC*1*CAMPBELL*PATRICIA****MI*AW100001056~\nDTM*232*20261119~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940015*1*70*25*20*12*CLM261123683322*11*1~\nNM1*QC*1*NGUYEN*AIKO****MI*AW100001057~\nDTM*232*20261119~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940016*1*70*25*20*12*CLM261123648491*11*1~\nNM1*QC*1*OKAFOR*RUTH****MI*AW100001058~\nDTM*232*20261110~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940017*1*70*25*20*12*CLM261123217658*11*1~\nNM1*QC*1*BROOKS*MARIA****MI*AW100001059~\nDTM*232*20261105~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940018*1*70*25*20*12*CLM261123745046*11*1~\nNM1*QC*1*VEGA*MEI****MI*AW100001060~\nDTM*232*20261117~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940019*1*57*12*20*12*CLM261123566893*11*1~\nNM1*QC*1*OKAFOR*HENRY****MI*AW100001061~\nDTM*232*20261115~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940020*1*57*12*20*12*CLM261123728301*11*1~\nNM1*QC*1*DUARTE*ROSA****MI*AW100001062~\nDTM*232*20261111~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940021*1*57*12*20*12*CLM261123476868*11*1~\nNM1*QC*1*MORALES*ANA****MI*AW100001063~\nDTM*232*20261108~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940022*1*57*12*20*12*CLM261123331700*11*1~\nNM1*QC*1*CAMPBELL*ROBERT****MI*AW100001064~\nDTM*232*20261108~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940023*1*70*25*20*12*CLM261123776547*11*1~\nNM1*QC*1*KIM*PAUL****MI*AW100001065~\nDTM*232*20261113~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940024*1*70*25*20*12*CLM261123530281*11*1~\nNM1*QC*1*NGUYEN*JOAN****MI*AW100001066~\nDTM*232*20261104~\nSVC*HC:98941*70*25**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nCLP*25F6940025*1*57*12*20*12*CLM261123435288*11*1~\nNM1*QC*1*VEGA*FATIMA****MI*AW100001067~\nDTM*232*20261105~\nSVC*HC:98940*57*12**1~\nCAS*CO*45*25~\nCAS*PR*3*20~\nSE*161*0001~\nGE*1*131748~\nIEA*1*000131748~\n"
+ }
+}

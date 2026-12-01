@@ -1,0 +1,54 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "claimId": "CLM261123390002",
+  "status": "PAID",
+  "provider": "Harborview Chiropractic",
+  "serviceDate": "2026-11-23",
+  "billed": 4700,
+  "allowed": 3200,
+  "planPaid": 1700,
+  "youOwe": 1500,
+  "lines": [
+   {
+    "cpt": "98940",
+    "paid": 1700,
+    "units": 1,
+    "charge": 4700,
+    "allowed": 3200,
+    "adjustments": [
+     {
+      "carc": "45",
+      "group": "CO",
+      "amount": 1500
+     },
+     {
+      "carc": "3",
+      "group": "PR",
+      "amount": 1500
+     }
+    ],
+    "description": "Chiropractic manipulative treatment, 1-2 regions"
+   }
+  ],
+  "notes": [
+   {
+    "code": "CO-45",
+    "text": "Charge exceeds fee schedule maximum allowable",
+    "who": "The provider cannot bill you for this amount",
+    "amount": 1500
+   },
+   {
+    "code": "PR-3",
+    "text": "Co-payment amount",
+    "who": "You may owe this amount",
+    "amount": 1500
+   }
+  ],
+  "reason": "",
+  "paymentId": "EFT192777392",
+  "paidDate": "2026-11-23",
+  "disclaimer": "This is not a bill."
+ }
+}

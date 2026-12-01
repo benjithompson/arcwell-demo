@@ -1,0 +1,10 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "token": "vs-harborview-session",
+  "role": "provider",
+  "name": "Harborview Chiropractic",
+  "npi": "1648293011"
+ }
+}

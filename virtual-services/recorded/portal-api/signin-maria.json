@@ -1,0 +1,10 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "token": "vs-maria-session",
+  "role": "member",
+  "name": "Maria Delgado",
+  "memberId": "AW100000101"
+ }
+}

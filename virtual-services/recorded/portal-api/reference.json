@@ -1,0 +1,158 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "procedures": [
+   {
+    "cpt": "98940",
+    "description": "Chiropractic manipulative treatment, 1-2 regions",
+    "fee": 3200,
+    "serviceTypes": [
+     "chiropractic"
+    ]
+   },
+   {
+    "cpt": "98941",
+    "description": "Chiropractic manipulative treatment, 3-4 regions",
+    "fee": 4500,
+    "serviceTypes": [
+     "chiropractic"
+    ]
+   },
+   {
+    "cpt": "98942",
+    "description": "Chiropractic manipulative treatment, 5 regions",
+    "fee": 5800,
+    "serviceTypes": [
+     "chiropractic"
+    ]
+   },
+   {
+    "cpt": "97140",
+    "description": "Manual therapy techniques, each 15 min",
+    "fee": 3000,
+    "serviceTypes": [
+     "chiropractic",
+     "physical_therapy"
+    ]
+   },
+   {
+    "cpt": "97110",
+    "description": "Therapeutic exercise, each 15 min",
+    "fee": 3100,
+    "serviceTypes": [
+     "chiropractic",
+     "physical_therapy"
+    ]
+   },
+   {
+    "cpt": "97112",
+    "description": "Neuromuscular re-education, each 15 min",
+    "fee": 3500,
+    "serviceTypes": [
+     "physical_therapy"
+    ]
+   },
+   {
+    "cpt": "97530",
+    "description": "Therapeutic activities, each 15 min",
+    "fee": 3600,
+    "serviceTypes": [
+     "physical_therapy"
+    ]
+   },
+   {
+    "cpt": "97161",
+    "description": "Physical therapy evaluation, low complexity",
+    "fee": 10200,
+    "serviceTypes": [
+     "physical_therapy"
+    ]
+   },
+   {
+    "cpt": "97810",
+    "description": "Acupuncture, initial 15 min, without stimulation",
+    "fee": 3800,
+    "serviceTypes": [
+     "acupuncture"
+    ]
+   },
+   {
+    "cpt": "97811",
+    "description": "Acupuncture, each additional 15 min",
+    "fee": 2900,
+    "serviceTypes": [
+     "acupuncture"
+    ]
+   },
+   {
+    "cpt": "97124",
+    "description": "Massage therapy, each 15 min",
+    "fee": 2600,
+    "serviceTypes": [
+     "massage_therapy"
+    ]
+   }
+  ],
+  "diagnoses": [
+   {
+    "code": "M54.50",
+    "description": "Low back pain, unspecified"
+   },
+   {
+    "code": "M54.2",
+    "description": "Cervicalgia"
+   },
+   {
+    "code": "M54.6",
+    "description": "Pain in thoracic spine"
+   },
+   {
+    "code": "M99.01",
+    "description": "Segmental and somatic dysfunction of cervical region"
+   },
+   {
+    "code": "M99.03",
+    "description": "Segmental and somatic dysfunction of lumbar region"
+   },
+   {
+    "code": "M25.511",
+    "description": "Pain in right shoulder"
+   },
+   {
+    "code": "M62.830",
+    "description": "Muscle spasm of back"
+   },
+   {
+    "code": "S13.4XXA",
+    "description": "Sprain of ligaments of cervical spine, initial encounter"
+   },
+   {
+    "code": "G44.209",
+    "description": "Tension-type headache, unspecified, not intractable"
+   },
+   {
+    "code": "M17.11",
+    "description": "Unilateral primary osteoarthritis, right knee"
+   }
+  ],
+  "serviceTypes": [
+   {
+    "key": "chiropractic",
+    "label": "Chiropractic"
+   },
+   {
+    "key": "physical_therapy",
+    "label": "Physical therapy"
+   },
+   {
+    "key": "acupuncture",
+    "label": "Acupuncture"
+   },
+   {
+    "key": "massage_therapy",
+    "label": "Therapeutic massage"
+   }
+  ]
+ }
+}

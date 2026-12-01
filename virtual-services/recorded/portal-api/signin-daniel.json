@@ -1,0 +1,10 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "token": "vs-daniel-session",
+  "role": "member",
+  "name": "Daniel Kim",
+  "memberId": "AW100000102"
+ }
+}

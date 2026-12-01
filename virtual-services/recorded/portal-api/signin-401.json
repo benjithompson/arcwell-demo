@@ -1,0 +1,12 @@
+{
+ "status": 401,
+ "contentType": "application/problem+json",
+ "body": {
+  "type": "https://arcwell.test/problems/invalid-credentials",
+  "title": "The email or the password is not correct",
+  "status": 401,
+  "code": "INVALID_CREDENTIALS",
+  "detail": "The email or the password is not correct",
+  "correlationId": "rec-1"
+ }
+}

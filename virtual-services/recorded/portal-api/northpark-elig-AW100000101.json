@@ -1,0 +1,28 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "found": true,
+  "active": true,
+  "covered": true,
+  "memberId": "AW100000101",
+  "subscriberId": "BMA402917351",
+  "firstName": "Maria",
+  "lastName": "Delgado",
+  "dateOfBirth": "1956-04-12",
+  "healthPlan": "Bayview Medicare Advantage",
+  "lineOfBusiness": "Medicare Advantage",
+  "planName": "Bayview Advantage · Active Living",
+  "serviceType": "chiropractic",
+  "serviceCode": "33",
+  "copay": 1500,
+  "visitsAllowed": 12,
+  "visitsUsed": 7,
+  "visitsRemaining": 5,
+  "reviewAfter": 6,
+  "effectiveDate": "2026-01-01",
+  "termDate": null,
+  "source": "health plan, real time",
+  "reason": ""
+ }
+}

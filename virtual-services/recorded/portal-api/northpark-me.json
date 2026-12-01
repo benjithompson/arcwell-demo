@@ -1,0 +1,13 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "iss": "arcwell-portal",
+  "sub": "1194736256",
+  "role": "provider",
+  "name": "Northpark Spine Center",
+  "iat": 1795219200,
+  "exp": 1893456000,
+  "npi": "1194736256"
+ }
+}

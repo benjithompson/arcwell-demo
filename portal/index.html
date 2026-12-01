@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcwell Health</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B5C'/%3E%3Cpath d='M8 23 16 8l8 15M11.5 17h9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top" hidden>
+  <div class="top-in">
+    <a class="brand" href="#/" aria-label="Arcwell Health home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 23 16 8l8 15M11.5 17h9"/></svg></span>
+      <span><b>Arcwell Health</b><small id="top-sub">Member portal</small></span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Main"></nav>
+    <div class="who">
+      <span id="who-name"></span>
+      <button class="btn ghost sm" id="sign-out" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot" id="foot">
+  <p>Arcwell Health is a fictional company. Every member, provider and claim on this site is synthetic test data.</p>
+  <p class="api-state" id="api-state"></p>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

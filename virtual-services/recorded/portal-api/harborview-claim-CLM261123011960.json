@@ -1,0 +1,94 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "id": "CLM261123011960",
+  "pcn": "P11334425",
+  "source": "portal",
+  "file_id": null,
+  "member_id": "AW100001116",
+  "member_first": "Hugo",
+  "member_last": "Bennett",
+  "member_dob": "1941-02-08",
+  "npi": "1648293011",
+  "practice": "Harborview Chiropractic",
+  "service_type": "chiropractic",
+  "service_date": "2026-11-23",
+  "diagnoses": [
+   "M99.03",
+   "M54.50"
+  ],
+  "lines": [
+   {
+    "cpt": "98941",
+    "paid": 3000,
+    "units": 1,
+    "charge": 6000,
+    "allowed": 4500,
+    "adjustments": [
+     {
+      "carc": "45",
+      "group": "CO",
+      "amount": 1500
+     },
+     {
+      "carc": "3",
+      "group": "PR",
+      "amount": 1500
+     }
+    ],
+    "description": "Chiropractic manipulative treatment, 3-4 regions"
+   }
+  ],
+  "charge": 6000,
+  "allowed": 4500,
+  "paid": 3000,
+  "patient_resp": 1500,
+  "status": "PAID",
+  "carc": null,
+  "reason": "",
+  "review_id": "MNR-EF10EABA",
+  "payment_id": "EFT133341209",
+  "paid_date": "2026-11-23",
+  "steps": [
+   {
+    "check": "Provider",
+    "detail": "Harborview Chiropractic is in network (Chiropractic)",
+    "result": "pass",
+    "dependency": "provider-service"
+   },
+   {
+    "check": "Coding",
+    "detail": "1 line(s), ICD-10 M99.03, M54.50",
+    "result": "pass",
+    "dependency": ""
+   },
+   {
+    "check": "Eligibility",
+    "detail": "Bayview Advantage · Active Living · Bayview Medicare Advantage · source: Arcwell enrollment (834)",
+    "result": "pass",
+    "dependency": "member-service"
+   },
+   {
+    "check": "Visit limit",
+    "detail": "Visit 12 of 12",
+    "result": "pass",
+    "dependency": ""
+   },
+   {
+    "check": "Medical necessity",
+    "detail": "Review MNR-EF10EABA: Functional improvement documented. Visits 12–17 approved.",
+    "result": "pass",
+    "dependency": "clinical-review-service"
+   },
+   {
+    "check": "Pricing",
+    "detail": "Allowed $45.00 (fee schedule), copay $15.00, plan pays $30.00",
+    "result": "pass",
+    "dependency": ""
+   }
+  ],
+  "created_at": "2026-11-23T23:29:45.349939+00:00",
+  "adjudicated_at": "2026-11-23T23:29:45.349939+00:00"
+ }
+}

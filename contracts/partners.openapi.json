@@ -1,0 +1,442 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Arcwell partners",
+    "version": "1.0.0",
+    "description": "Health plan eligibility, NPI registry, clearinghouse, bank ACH and clinical-review-service, as arcwell-partner-sim answers them. Virtual services: arcwell-payer-eligibility, arcwell-npi-registry, arcwell-clearinghouse, arcwell-bank-ach, arcwell-clinical-review."
+  },
+  "paths": {
+    "/payer/v1/eligibility": {
+      "post": {
+        "summary": "Payer Eligibility",
+        "description": "Rules: the prefix selects the health plan. Last digit 9: unknown subscriber (404). Last digit 8: coverage\nended last month. Any other digit: active since January 1. Name and date of birth are taken from the request.",
+        "operationId": "payer_eligibility_payer_v1_eligibility_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EligIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/npi/api/": {
+      "get": {
+        "summary": "Npi Registry",
+        "description": "Rules: a 10-digit number with a valid check digit is a registered practitioner; any other number is not.",
+        "operationId": "npi_registry_npi_api__get",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Number"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "2.1",
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clearinghouse/v1/acknowledgments": {
+      "post": {
+        "summary": "Ack 277",
+        "operationId": "ack_277_clearinghouse_v1_acknowledgments_post",
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clearinghouse/v1/era": {
+      "post": {
+        "summary": "Era 835",
+        "operationId": "era_835_clearinghouse_v1_era_post",
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clearinghouse/v1/mailbox/{partner}": {
+      "get": {
+        "summary": "Mailbox",
+        "operationId": "mailbox_clearinghouse_v1_mailbox__partner__get",
+        "parameters": [
+          {
+            "name": "partner",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Partner"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bank/ach/v1/credits": {
+      "post": {
+        "summary": "Ach Credit",
+        "description": "Rules: a positive amount is accepted and settles on the next business day. Scenario bank-reject returns R03.",
+        "operationId": "ach_credit_bank_ach_v1_credits_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clinical-review/v1/reviews": {
+      "post": {
+        "summary": "Review",
+        "description": "Rules: visit 19 or later is denied (no documented functional improvement). A tension-type headache\n(G44.209) after visit 10 needs a clinician (pended). Other requests are approved for the next 6 visits.",
+        "operationId": "review_clinical_review_v1_reviews_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/v1/counts": {
+      "get": {
+        "summary": "Counts",
+        "operationId": "counts_sim_v1_counts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Credit": {
+        "properties": {
+          "originator": {
+            "type": "string",
+            "title": "Originator"
+          },
+          "receiverName": {
+            "type": "string",
+            "title": "Receivername"
+          },
+          "receiverNpi": {
+            "type": "string",
+            "title": "Receivernpi",
+            "default": ""
+          },
+          "account": {
+            "type": "string",
+            "title": "Account"
+          },
+          "routing": {
+            "type": "string",
+            "title": "Routing"
+          },
+          "amountCents": {
+            "type": "integer",
+            "title": "Amountcents"
+          },
+          "effectiveDate": {
+            "type": "string",
+            "title": "Effectivedate"
+          },
+          "secCode": {
+            "type": "string",
+            "title": "Seccode",
+            "default": "CCD"
+          },
+          "addenda": {
+            "type": "string",
+            "title": "Addenda",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "originator",
+          "receiverName",
+          "account",
+          "routing",
+          "amountCents",
+          "effectiveDate"
+        ],
+        "title": "Credit"
+      },
+      "EligIn": {
+        "properties": {
+          "payerId": {
+            "type": "string",
+            "title": "Payerid",
+            "default": ""
+          },
+          "subscriberId": {
+            "type": "string",
+            "title": "Subscriberid"
+          },
+          "lastName": {
+            "type": "string",
+            "title": "Lastname",
+            "default": ""
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "title": "Dateofbirth",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "subscriberId"
+        ],
+        "title": "EligIn"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ReviewIn": {
+        "properties": {
+          "memberId": {
+            "type": "string",
+            "title": "Memberid"
+          },
+          "npi": {
+            "type": "string",
+            "title": "Npi"
+          },
+          "serviceType": {
+            "type": "string",
+            "title": "Servicetype"
+          },
+          "visitNumber": {
+            "type": "integer",
+            "title": "Visitnumber"
+          },
+          "diagnoses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diagnoses",
+            "default": []
+          },
+          "procedures": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Procedures",
+            "default": []
+          },
+          "serviceDate": {
+            "type": "string",
+            "title": "Servicedate",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "memberId",
+          "npi",
+          "serviceType",
+          "visitNumber"
+        ],
+        "title": "ReviewIn"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

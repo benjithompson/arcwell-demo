@@ -1,0 +1,28 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "found": true,
+  "active": true,
+  "covered": true,
+  "memberId": "AW100000102",
+  "subscriberId": "SHP771203582",
+  "firstName": "Daniel",
+  "lastName": "Kim",
+  "dateOfBirth": "1988-09-03",
+  "healthPlan": "Summit Health Plan",
+  "lineOfBusiness": "Commercial",
+  "planName": "Summit PPO · Musculoskeletal",
+  "serviceType": "chiropractic",
+  "serviceCode": "33",
+  "copay": 2000,
+  "visitsAllowed": 20,
+  "visitsUsed": 0,
+  "visitsRemaining": 20,
+  "reviewAfter": 6,
+  "effectiveDate": "2026-01-01",
+  "termDate": null,
+  "source": "health plan, real time",
+  "reason": ""
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "member": {
+   "id": "AW100000103",
+   "subscriber_id": "SHP660418228",
+   "first": "Robert",
+   "last": "Hayes",
+   "dob": "1971-01-27",
+   "zip": "91942",
+   "email": "robert.hayes@member.arcwell.test",
+   "status": "terminated",
+   "health_plan": "Summit Health Plan",
+   "plan_name": "Summit PPO · Musculoskeletal",
+   "lob": "Commercial",
+   "effective": "2026-01-01",
+   "term_date": "2026-06-30"
+  },
+  "benefits": {
+   "memberId": "AW100000103",
+   "healthPlan": "Summit Health Plan",
+   "planName": "Summit PPO · Musculoskeletal",
+   "lineOfBusiness": "Commercial",
+   "active": false,
+   "effectiveDate": "2026-01-01",
+   "termDate": "2026-06-30",
+   "benefits": [
+    {
+     "serviceType": "chiropractic",
+     "code": "33",
+     "label": "Chiropractic",
+     "covered": true,
+     "visitsAllowed": 20,
+     "visitsUsed": 0,
+     "visitsRemaining": 20,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    },
+    {
+     "serviceType": "physical_therapy",
+     "code": "PT",
+     "label": "Physical therapy",
+     "covered": true,
+     "visitsAllowed": 30,
+     "visitsUsed": 0,
+     "visitsRemaining": 30,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    },
+    {
+     "serviceType": "acupuncture",
+     "code": "1",
+     "label": "Acupuncture",
+     "covered": true,
+     "visitsAllowed": 12,
+     "visitsUsed": 0,
+     "visitsRemaining": 12,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    },
+    {
+     "serviceType": "massage_therapy",
+     "code": "1",
+     "label": "Therapeutic massage",
+     "covered": false,
+     "visitsAllowed": 0,
+     "visitsUsed": 0,
+     "visitsRemaining": 0,
+     "copay": 2000,
+     "reviewAfter": 6,
+     "planYear": 2026
+    }
+   ],
+   "fitness": {
+    "eligible": false,
+    "enrollment": null
+   }
+  },
+  "recentClaims": [],
+  "fitnessCenter": null
+ }
+}

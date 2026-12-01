@@ -1,0 +1,77 @@
+{
+ "status": 200,
+ "contentType": "application/json",
+ "body": {
+  "id": "CLM261123744779",
+  "pcn": "P89149453",
+  "source": "portal",
+  "file_id": null,
+  "member_id": "AW100001102",
+  "member_first": "Raj",
+  "member_last": "Shah",
+  "member_dob": "1946-10-05",
+  "npi": "1648293011",
+  "practice": "Harborview Chiropractic",
+  "service_type": "chiropractic",
+  "service_date": "2026-11-23",
+  "diagnoses": [
+   "M99.03",
+   "M54.50"
+  ],
+  "lines": [
+   {
+    "cpt": "98941",
+    "paid": 0,
+    "units": 1,
+    "charge": 6000,
+    "allowed": 0,
+    "adjustments": [
+     {
+      "carc": "119",
+      "group": "CO",
+      "amount": 6000
+     }
+    ],
+    "description": "Chiropractic manipulative treatment, 3-4 regions"
+   }
+  ],
+  "charge": 6000,
+  "allowed": 0,
+  "paid": 0,
+  "patient_resp": 0,
+  "status": "DENIED",
+  "carc": "119",
+  "reason": "Benefit maximum for this time period has been reached",
+  "review_id": null,
+  "payment_id": null,
+  "paid_date": null,
+  "steps": [
+   {
+    "check": "Provider",
+    "detail": "Harborview Chiropractic is in network (Chiropractic)",
+    "result": "pass",
+    "dependency": "provider-service"
+   },
+   {
+    "check": "Coding",
+    "detail": "1 line(s), ICD-10 M99.03, M54.50",
+    "result": "pass",
+    "dependency": ""
+   },
+   {
+    "check": "Eligibility",
+    "detail": "Bayview Advantage · Active Living · Bayview Medicare Advantage · source: Arcwell enrollment (834)",
+    "result": "pass",
+    "dependency": "member-service"
+   },
+   {
+    "check": "Visit limit",
+    "detail": "All 12 visits of 2026 are used",
+    "result": "fail",
+    "dependency": "member-service"
+   }
+  ],
+  "created_at": "2026-11-23T23:29:44.511089+00:00",
+  "adjudicated_at": "2026-11-23T23:29:44.511089+00:00"
+ }
+}
