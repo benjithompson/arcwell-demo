@@ -16,7 +16,7 @@ the rules of the `perfecto-ai-steps` skill. The scenarios exist in Autonomous Te
 The steps were uploaded verbatim and read back (2026-11-24). Not run yet: run the Smoke suite first, then Core.
 In Autonomous Testing, step 1 holds the real tunnel host instead of `<PUBLIC_URL>`.
 
-- **Target:** `<PUBLIC_URL>/arcwell/`. Open the public URL of the environment first (`platform/bin/env expose`).
+- **Target:** `<PUBLIC_URL>/arcwell/`. Open the public URL in Demo Control first (**Test environments → Access for Perfecto and BlazeMeter cloud**; CLI: `platform/bin/env expose --apply`).
   The environment must use random secrets, because `env expose` refuses dev secrets.
 - **Browsers and devices:** desktop Chrome and Safari for the provider portal; an iPad and an Android phone for the
   member portal (many members are 65 or older and use a tablet).
@@ -78,8 +78,9 @@ A: Wait up to 15 seconds until the page shows "Care for the way you move."
 **It changes data**: each run adds a claim and uses one chiropractic visit of Daniel Kim (`AW100000102`, Summit PPO,
 20 chiropractic visits a year). Visits 7 to 18 go to clinical review, which approves them, so the result stays
 "Approved". From visit 19 the review denies the claim. Thus the scenario is stable for 18 runs in one environment per
-year. `platform/bin/env reset` restores the baseline. For more runs, make an `active-member` data pack before each
-run and use its member ID instead.
+year. To restore the baseline, use Demo Control: **Test environments → Reset test data** (this resets the whole
+environment). For more runs, make an `active-member` data pack before each run on **Run tests → Make a data pack**,
+and use its member ID instead.
 
 ```text
 A: Open the web page "<PUBLIC_URL>/arcwell/" in the browser

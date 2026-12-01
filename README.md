@@ -9,6 +9,9 @@ same way as the DriveLink demo.
 Arcwell runs **inside a DriveLink environment**. It adds 6 small containers and uses the gateway, Postgres and Kafka
 that are already there, with its own routes, databases and topics.
 
+Demo Control manages it from [demo.json](demo.json) (on or off, 3 seams, 6 virtual services, API tests, EDI batch,
+data packs, Perfecto links) and [control/](control/) (the diagram and the page module). Arcwell has no server plug-in.
+
 Every member, practitioner, claim, NPI and payment is synthetic. No name, address or identifier comes from a real
 person or a real company.
 
@@ -34,7 +37,7 @@ person or a real company.
 | payments-service | Payments | Reads the claim events, pays practitioners by ACH every 90 s, builds the 835 remittance advice | [services/app/payments.py](services/app/payments.py) |
 | arcwell-partner-sim | Quality Engineering | Local stand-in for the health plans, the NPI registry, the clearinghouse, the bank, and clinical-review-service | [services/app/partner_sim.py](services/app/partner_sim.py) |
 | X12 module | Claims | 837P, 999, 277CA, 835, 270/271, 834 (the subset that the flows use) | [services/app/x12.py](services/app/x12.py) |
-| Gateway routes | Arcwell teams | `/arcwell`, `/arcwell/edi/837`, `/arcwell/edi/270`, `/arcwell/edi/834`, `/arcwell/qe/test-data` (only when Arcwell is on) | [gateway.yml](gateway.yml) |
+| Gateway routes | Arcwell teams | `/arcwell`, `/arcwell/api`, `/arcwell/edi/837`, `/arcwell/edi/270`, `/arcwell/edi/834`, `/arcwell/qe/test-data` (only when Arcwell is on) | [gateway.yml](gateway.yml) |
 | Compose overlay | Platform | The 6 containers and the database setup | [compose.arcwell.yml](../../platform/environments/compose.arcwell.yml) |
 
 ### What it shares with DriveLink, and what it costs
@@ -63,7 +66,7 @@ platform/bin/env up --name drivelink --arcwell on      # adds Arcwell to the env
 platform/bin/env up --name drivelink --arcwell off     # removes the 6 containers; the databases stay
 ```
 
-Or use Demo Control: select the app **Arcwell Health** in the Menu, then **Admin console → Environments → Turn on**.
+Or use Demo Control: select the app **Arcwell Health** in the Menu, then **Admin console → Test environments → Turn on**.
 
 | Address | What |
 | --- | --- |
@@ -89,9 +92,9 @@ Accounts (password `demo-password` for all):
 3. **The clinic.** Sign in as Harborview. Check the eligibility of `AW100000103` (Hayes, 1971-01-27): not eligible,
    and the source line says the health plan answered in real time. Submit a claim for Maria: the decision shows
    each step, and the visit after 6 goes to clinical-review-service, which is not built yet.
-4. **Test data.** Admin console → Tests → Make a data pack → `near-visit-limit`. Sign in as the new member, or
+4. **Test data.** Admin console → Run tests → Make a data pack → `near-visit-limit`. Sign in as the new member, or
    submit a claim for it: the last visit of the year passes, the next one is denied with CARC 119.
-5. **EDI at volume.** Admin console → Tests → EDI claims batch → 100. The log shows the 999, the 277CA delivery and
+5. **EDI at volume.** Admin console → Run tests → EDI claims batch → 100. The log shows the 999, the 277CA delivery and
    the time per claim. Within 90 s, Harborview's **Payments** page shows a new ACH payment with its 835.
 
 ## Service virtualization
@@ -106,14 +109,15 @@ has the ids, the rules, the differences from the real side and the measured resu
 | `arcwell-npi-registry` | The CMS NPI registry | same | `ARCWELL_NPI_VS_URL` |
 | `arcwell-clearinghouse` | The clearinghouse | same | `ARCWELL_CLEARINGHOUSE_VS_URL` |
 | `arcwell-bank-ach` | The bank | same | `ARCWELL_BANK_VS_URL` |
-| `arcwell-clinical-review` | clinical-review-service (not built) | same | `ARCWELL_CLINICAL_REVIEW_VS_URL` |
+| `arcwell-clinical-review` | clinical-review-service (not built) | `--arcwell-clinical-review virtual` | `ARCWELL_CLINICAL_REVIEW_VS_URL` |
 
 ```sh
 platform/bin/env up --name drivelink --arcwell-partners virtual      # the services call the partner virtual services
 platform/bin/env up --name drivelink --arcwell-portal-api virtual    # /arcwell/api goes to arcwell-portal-api
+platform/bin/env up --name drivelink --arcwell-clinical-review virtual   # clinical-review-service is arcwell-clinical-review
 ```
 
-Or use Demo Control: app **Arcwell Health**, **Admin console → Routing**. After a change to `portal.py` or
+Or use Demo Control: app **Arcwell Health**, **Admin console → Virtual services**. After a change to `portal.py` or
 `partner_sim.py`, write the contracts again (`cd services && python3 ../contracts/export.py`), record the portal API
 again and apply (`virtual-services/build.py record`, then `apply`).
 

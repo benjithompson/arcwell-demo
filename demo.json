@@ -50,10 +50,6 @@
               "portal-api"
             ]
           }
-        ],
-        "values": [
-          "services",
-          "virtual"
         ]
       },
       {
@@ -81,10 +77,6 @@
               "bank"
             ]
           }
-        ],
-        "values": [
-          "local",
-          "virtual"
         ]
       },
       {
@@ -110,10 +102,6 @@
               "clinical-review"
             ]
           }
-        ],
-        "values": [
-          "local",
-          "virtual"
         ]
       }
     ],
@@ -367,7 +355,7 @@
   },
   "perfecto": {
     "title": "AI tests of the portals",
-    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of drivelink-vs. Steps: demos/arcwell/tests/perfecto/scenarios.md.",
+    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of drivelink-vs. Steps: demos/arcwell/tests/perfecto/scenarios.md. Scenario 3 uses one visit of Daniel Kim each run. Reset in Demo Control, never in a scenario.",
     "suites": [
       {
         "id": 781,

@@ -8,11 +8,11 @@
 #@section services
   # --- Arcwell Health (second demo) ---
   - name: arcwell-portal
-    url: "${url:ARCWELL_PORTAL_URL:-http://arcwell-portal:8080}"
+    url: "http://arcwell-portal:8080"
   - name: arcwell-member
-    url: "${url:ARCWELL_MEMBER_URL:-http://arcwell-member:8080}"
+    url: "http://arcwell-member:8080"
   - name: arcwell-claims
-    url: "${url:ARCWELL_CLAIMS_URL:-http://arcwell-claims:8080}"
+    url: "http://arcwell-claims:8080"
     read_timeout: 120000
 #@if env:ARCWELL_PORTAL_API_MODE=virtual
   - name: arcwell-portal-api-virtual

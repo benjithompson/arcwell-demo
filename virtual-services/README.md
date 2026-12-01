@@ -24,7 +24,7 @@ HTTPS endpoint. A request that matches no transaction gets `404` `No match Found
 | `arcwell-clinical-review` | 449133 | 375012 | 6 | clinical-review-service (not built yet) | Rules | `ARCWELL_CLINICAL_REVIEW_VS_URL` |
 
 `build.py apply` writes the endpoints into `secrets.properties` (gitignored). No file in the repository has an
-endpoint or a key. `platform/bin/env up --arcwell-partners virtual` and `--arcwell-portal-api virtual` read them.
+endpoint or a key. `platform/bin/env up --arcwell-partners virtual`, `--arcwell-portal-api virtual` and `--arcwell-clinical-review virtual` read them.
 
 | File | Content |
 | --- | --- |

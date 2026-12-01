@@ -10,9 +10,13 @@
   window.DEMO_PLUGINS.arcwell = function (ctx) {
     const { map, sleep } = ctx;
     const kit = window.DemoKit(ctx, ctx.manifest);
-    /** The Arcwell state of an environment, in the words of this module. */
-    const awOf = (e) => { const d = e?.demos?.arcwell || {}, sm = d.seams || {}; return { on: !!d.on, health: d.health, partners: sm.partners || "local", portalApi: sm.portalApi || "services", clinicalReview: sm.clinicalReview || sm.partners || "local" }; };
+    const M = ctx.manifest;
+    /** The Arcwell state of an environment: on, health and the seams (the server fills in their defaults). */
+    const awOf = (e) => { const d = kit.st(e); return { ...d, ...d.seams }; };
     const SVC = { pbff: "arcwell-portal", mem: "arcwell-member", prv: "arcwell-provider", clm: "arcwell-claims", pay: "arcwell-payments" };
+    const VSK = { payer: "payer", npi: "npi", ch: "clearinghouse", bank: "bank", rev: "clinical-review" }; // diagram node -> virtual service key
+    const SUITE = M.perfecto?.suites?.[0]?.name || "", LOAD = M.blazemeter?.tests?.[0]?.name || "";
+    const PACKS = (M.resets || []).find((r) => r.type === "pack")?.params?.[0]?.options.length || 0;
     const OV = () => map.view() === "layers";
     const word = { ok: "running", warn: "starting", err: "unhealthy", off: "stopped" };
 
@@ -33,7 +37,7 @@
       map.setNode("pp", portalLive ? "ok" : "idle", on ? `Same portal, provider sign-in · ${word[portal]}` : "Arcwell is not on in this environment");
       map.setNode("l-mp", portalLive ? "ok" : "idle", on ? `${word[portal]}` : "not on");
       map.setNode("l-pp", portalLive ? "ok" : "idle", on ? `${word[portal]}` : "not on");
-      map.setNode("load", t.blazemeter ? "idle" : "err", t.blazemeter ? "arcwell-claims-surge · private location, no tunnel" : "Not set up · needs api-key.json");
+      map.setNode("load", t.blazemeter ? "idle" : "err", t.blazemeter ? `${LOAD} · private location, no tunnel` : "Not set up · needs api-key.json");
       // the way in
       map.setNode("gw", g, e ? `localhost:${e.port} · ${word[g]} · shared with DriveLink` : "No environment",
         { lines: [`/arcwell → ${pv ? "arcwell-portal-api" : "portal"}`, "/arcwell/edi → EDI", "/arcwell/qe → data"] });
@@ -51,7 +55,7 @@
         const s = ctx.cs(e, svc); if (s === "ok") up++; map.setNode(id, s, word[s]);
       }
       if (on && pv && ctx.cs(e, SVC.pbff) === "ok") map.setNode("pbff", "ok", "serves the portal files only · /arcwell/api goes to arcwell-portal-api");
-      map.setNode("o-svc", !on ? "off" : up === 5 ? "ok" : up ? "warn" : "off", on ? `${up} of 5 running` : "not on");
+      map.setNode("o-svc", !on ? "off" : up === 5 ? "ok" : up ? "warn" : "off", on ? `${up} of ${Object.keys(SVC).length} running` : "not on");
       // data (shared with DriveLink)
       const pg = ctx.cs(e, "postgres"), k = ctx.cs(e, "kafka");
       map.setNode("store", pg, on ? `4 Arcwell databases · ${word[pg]}` : word[pg]);
@@ -81,7 +85,7 @@
       // clinical-review-service is an Arcwell service that is not built yet (a row in the services). With BlazeMeter SV
       // on the seam, arcwell-clinical-review answers in its place; otherwise the row shows the service as planned.
       if (!on) off("rev", "Not on in this environment");
-      const rv = (aw.clinicalReview || aw.partners) === "virtual";
+      const rv = aw.clinicalReview === "virtual";
       if (on) map.setNode("rev", rv ? ctx.vsState("clinical-review") : "idle", rv ? `BlazeMeter SV answers in its place · ${ctx.vs("clinical-review")}` : "Not built yet · claims-service calls it",
         { virtual: rv, title: rv ? "arcwell-clinical-review" : "clinical-review-service", tag: rv ? "BlazeMeter SV" : "Not built yet" });
       map.E["svc-rev"].g.classList.toggle("virtual", rv);
@@ -93,12 +97,12 @@
       map.G["seam-deps"].g.classList.toggle("no-tab", !virt);
       map.setNode("o-ext", !on ? "off" : sim, on ? "Called by the services" : "not on", { sub: "Upstream dependencies" });
       map.setNode("o-dev", !on ? "off" : sim, on ? "Called by claims-service" : "not on", { sub: "Not built yet" });
-      for (const id of ["perf", "perfecto"]) map.setNode(id, "idle", "Suite “Arcwell Health – Core” · 3 AI scenarios, Chrome");
-      map.setNode("bzm", "idle", on ? "arcwell-claims-surge in BlazeMeter · EDI batch on this machine" : "Arcwell is not on");
-      map.setNode("td", on ? "ok" : "off", on ? `Ready · 6 pack templates in ${e.name}` : "Arcwell is not on");
+      for (const id of ["perf", "perfecto"]) map.setNode(id, "idle", `Suite “${SUITE}” · 3 AI scenarios, Chrome`);
+      map.setNode("bzm", "idle", on ? `${LOAD} in BlazeMeter · EDI batch on this machine` : "Arcwell is not on");
+      map.setNode("td", on ? "ok" : "off", on ? `Ready · ${PACKS} pack templates in ${e.name}` : "Arcwell is not on");
       map.setNode("tdsrc", on ? "ok" : "off", on ? "Publishes packs through /arcwell/qe" : "Arcwell is not on");
-      const vsRun = (ctx.manifest.virtualServices || []).filter((v) => ctx.vs(v.key) === "RUNNING").length;
-      map.setNode("sv", vsRun ? "sv" : "idle", `${vsRun} of 6 virtual services running`, { virtual: !!vsRun });
+      const vsRun = (M.virtualServices || []).filter((v) => ctx.vs(v.key) === "RUNNING").length;
+      map.setNode("sv", vsRun ? "sv" : "idle", `${vsRun} of ${(M.virtualServices || []).length} virtual services running`, { virtual: !!vsRun });
     }
 
     /* ---------- where each Perforce product fits ---------- */
@@ -241,22 +245,19 @@
     function ticker() {
       const e = ctx.env();
       if (!e) return "No environment yet.";
-      if (!awOf(e).on) return `Arcwell Health is not on in ${e.name}. Turn it on in the admin console: Environment.`;
-      const up = Object.values(SVC).filter((s) => ctx.cs(e, s) === "ok").length;
-      return `${up} of 5 Arcwell services running in ${e.name} · on the gateway, Postgres and Kafka of DriveLink · ${(() => { const a = awOf(e), v = [a.portalApi === "virtual" && "Portal API", a.partners === "virtual" && "Upstream dependencies", (a.clinicalReview || a.partners) === "virtual" && "clinical-review-service"].filter(Boolean); return v.length ? "virtual services: " + v.join(", ") : "no virtual services"; })()}. Select a part to learn what it is.`;
+      if (!awOf(e).on) return `Arcwell Health is not on in ${e.name}. Turn it on in the admin console: Test environments.`;
+      const up = Object.values(SVC).filter((s) => ctx.cs(e, s) === "ok").length, v = kit.virtualInUse(e) || [];
+      return `${up} of ${Object.keys(SVC).length} Arcwell services running in ${e.name} · on the gateway, Postgres and Kafka of DriveLink · ${v.length ? "virtual services: " + v.join(", ") : "no virtual services"}. Select a part to learn what it is.`;
     }
 
     /* ---------- admin: every panel comes from the manifest (DemoKit) ---------- */
-    const VSK = { payer: "payer", npi: "npi", ch: "clearinghouse", bank: "bank", rev: "clinical-review" };
-    function buildEnvPanel(slot) { kit.envPanel(slot); }
-    function updateEnvPanel() { kit.updateEnvPanel(); }
     function buildAdmin() {
       kit.buildPages({ parts: `<section class="panel"><div><h2>Not available for Arcwell yet</h2>
         <p class="sub">claims-service is the first candidate to test alone. It needs virtual services for member-service and provider-service first.</p></div></section>` });
     }
     function updateAdmin() { kit.update(); }
-    const hint = () => { const e = ctx.env(); return !e ? "" : awOf(e).on ? `Arcwell runs inside ${e.name}, next to DriveLink, on the same gateway and data stores.` : `Arcwell Health is off in ${e.name}. Turn it on in Test environments.`; };
 
-    return { paint, SHOWS, SHOW, ANIM, INFO, ticker, status: kit.status, hint, virtualInUse: kit.virtualInUse, buildAdmin, updateAdmin, buildEnvPanel, updateEnvPanel };
+    return { paint, SHOWS, SHOW, ANIM, INFO, ticker, status: kit.status, hint: kit.hint, virtualInUse: kit.virtualInUse, buildAdmin, updateAdmin,
+      buildEnvPanel: kit.envPanel, updateEnvPanel: kit.updateEnvPanel };
   };
 })();
