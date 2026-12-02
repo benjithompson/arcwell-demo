@@ -1,20 +1,61 @@
 {
-  "$comment": "The manifest of the Arcwell Health demo. Demo Control reads it (demo-control: control/demo_manifests.py) and draws the generic admin panels from it. control/ holds the diagram and the page module. No URL, key or token goes in this file: the repository is public.",
+  "$comment": "The manifest of the Arcwell Health demo. Demo Control reads it (demo-control: control/demo_manifests.py and bin/env.py) and draws the generic admin panels from it. \"environment\" is the whole stack of the demo (compose.yml); \"env\" is what the admin panels show about it. control/ holds the diagram and the page module. Paths are relative to this folder. No URL, key or token goes in this file: the repository is public.",
   "id": "arcwell",
   "name": "Arcwell Health",
   "short": "Arcwell",
   "order": 2,
   "tagline": "Specialty health benefits: portals, EDI claims, provider payments",
+  "environment": {
+    "$comment": "The environment of the demo: bin/env builds each environment from these files. Paths are relative to this folder.",
+    "compose": [
+      "compose.yml"
+    ],
+    "stateDir": ".state",
+    "secretsFile": "secrets.properties",
+    "defaultName": "arcwell",
+    "defaultPort": 18200,
+    "secrets": [
+      {
+        "key": "JWT_SECRET",
+        "dev": "dev-only-change-me"
+      },
+      {
+        "key": "TEST_DATA_KEY",
+        "dev": "dev-test-data-key"
+      }
+    ],
+    "testDataKey": "TEST_DATA_KEY",
+    "health": "/arcwell/api/v1/health",
+    "packs": {
+      "path": "/arcwell/qe/test-data/v1/packs",
+      "keyHeader": "X-Test-Data-Key"
+    },
+    "publicUrlServices": [],
+    "publicLinks": [
+      [
+        "Arcwell portal",
+        "/arcwell/"
+      ]
+    ],
+    "summary": [
+      "  Gateway        {gw}        (health: {gw}/arcwell/api/v1/health)",
+      "  Arcwell portal {gw}/arcwell/  (partners {seam:partners}, portal api {seam:portalApi}, clinical review {seam:clinicalReview})",
+      "    Member       maria.delgado@member.arcwell.test / demo-password",
+      "    Provider     frontdesk@harborview.provider.arcwell.test / demo-password",
+      "  New data pack  bin/env pack active-member --name {name}"
+    ]
+  },
   "env": {
-    "flag": "--arcwell",
-    "stateKey": "ARCWELL",
     "services": [
+      "gateway",
       "arcwell-portal",
       "arcwell-member",
       "arcwell-provider",
       "arcwell-claims",
       "arcwell-payments",
-      "arcwell-partner-sim"
+      "arcwell-partner-sim",
+      "postgres",
+      "kafka"
     ],
     "health": "/arcwell/api/v1/health",
     "apiBase": "/arcwell/api/v1",
@@ -24,9 +65,7 @@
         "path": "/arcwell/"
       }
     ],
-    "about": "Turn it on to test Arcwell Health in this environment. It runs on the shared platform of the environment: the gateway and the data stores.",
-    "onConfirm": "This builds one image and starts 6 containers in this environment. The gateway restarts for a few seconds. It takes one to three minutes.",
-    "offConfirm": "The 6 Arcwell containers stop and the gateway drops the /arcwell routes. The Arcwell databases stay in Postgres.",
+    "about": "The Arcwell Health stack: the gateway, the portal, 5 services, the partner stand-in, Postgres and Kafka. Start the environment to test Arcwell Health.",
     "seams": [
       {
         "key": "portalApi",
@@ -105,9 +144,6 @@
         ]
       }
     ],
-    "compose": [
-      "../../platform/environments/compose.arcwell.yml"
-    ],
     "vars": [
       {
         "key": "ARCWELL_PORTAL_API_VIRTUAL_URL",
@@ -157,11 +193,6 @@
         "secret": "ARCWELL_CLINICAL_REVIEW_VS_URL",
         "else": "http://arcwell-partner-sim:8080"
       }
-    ],
-    "summary": [
-      "  Arcwell Health  {gw}/arcwell/  (partners {seam:partners}, portal api {seam:portalApi})",
-      "    Member       maria.delgado@member.arcwell.test / demo-password",
-      "    Provider     frontdesk@harborview.provider.arcwell.test / demo-password"
     ]
   },
   "virtualServices": [
@@ -354,14 +385,14 @@
         "id": 16086137,
         "name": "arcwell-claims-surge",
         "title": "Claims surge load test",
-        "desc": "Clearinghouse 837P batches (5 users) and provider portal journeys (20 users) for 5 minutes. The engine runs on the private location next to the environment “dev”, so no tunnel is necessary. Script: demos/arcwell/tests/performance/claims-surge.yml.",
-        "why": "Start it in BlazeMeter, or with demos/arcwell/tests/performance/bzm.py run. It uses BlazeMeter engine time."
+        "desc": "Clearinghouse 837P batches (5 users) and provider portal journeys (20 users) for 5 minutes. The engine runs on the private location next to the environment “arcwell”, so no tunnel is necessary. Script: tests/performance/claims-surge.yml.",
+        "why": "Start it in BlazeMeter, or with tests/performance/bzm.py run. It uses BlazeMeter engine time."
       }
     ]
   },
   "perfecto": {
     "title": "AI tests of the portals",
-    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of staging. Steps: demos/arcwell/tests/perfecto/scenarios.md. Scenario 3 uses one visit of Daniel Kim each run. Reset in Demo Control, never in a scenario.",
+    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of staging. Steps: tests/perfecto/scenarios.md. Scenario 3 uses one visit of Daniel Kim each run. Reset in Demo Control, never in a scenario.",
     "suites": [
       {
         "id": 781,

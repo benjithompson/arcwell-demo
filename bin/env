@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# env: start, stop, check and expose the environments of the Arcwell Health demo.
+# The engine lives in Demo Control (the demo-control repository): bin/env.py reads demo.json of this repository.
+# Where it is: $DEMO_CONTROL_DIR, else ../demo-control next to this repository. See its README.md.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DC="${DEMO_CONTROL_DIR:-$HERE/../../demo-control}"
+[ -f "$DC/bin/env.py" ] || { echo "error: Demo Control is not at $DC. Clone github.com/benjithompson/demo-control there, or set DEMO_CONTROL_DIR." >&2; exit 1; }
+export DEMO="${DEMO:-arcwell}"
+exec python3 "$DC/bin/env.py" "$@"
