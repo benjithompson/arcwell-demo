@@ -245,7 +245,7 @@
     function ticker() {
       const e = ctx.env();
       if (!e) return "No environment yet.";
-      if (!awOf(e).on) return `Arcwell Health is not on in ${e.name}. Turn it on in the admin console: Test environments.`;
+      if (!awOf(e).on) return `Arcwell Health is not on in ${e.name}. Turn its stack on in the admin console: Arcwell Health → Overview.`;
       const up = Object.values(SVC).filter((s) => ctx.cs(e, s) === "ok").length, v = kit.virtualInUse(e) || [];
       return `${up} of ${Object.keys(SVC).length} Arcwell services running in ${e.name} · on the gateway, Postgres and Kafka of DriveLink · ${v.length ? "virtual services: " + v.join(", ") : "no virtual services"}. Select a part to learn what it is.`;
     }

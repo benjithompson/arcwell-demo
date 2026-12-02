@@ -24,7 +24,7 @@
         "path": "/arcwell/"
       }
     ],
-    "about": "The second app. Turn it on to test it in this environment. It shares the gateway and the data stores with DriveLink.",
+    "about": "Turn it on to test Arcwell Health in this environment. It runs on the shared platform of the environment: the gateway and the data stores.",
     "onConfirm": "This builds one image and starts 6 containers in this environment. The gateway restarts for a few seconds. It takes one to three minutes.",
     "offConfirm": "The 6 Arcwell containers stop and the gateway drops the /arcwell routes. The Arcwell databases stay in Postgres.",
     "seams": [
@@ -169,6 +169,7 @@
       "key": "portal-api",
       "name": "arcwell-portal-api",
       "id": 375016,
+      "urlSecret": "ARCWELL_PORTAL_API_VS_URL",
       "node": "pvs",
       "group": "Portal API",
       "for": "The portal API /arcwell/api, for the member and provider portals",
@@ -178,6 +179,7 @@
       "key": "payer",
       "name": "arcwell-payer-eligibility",
       "id": 375015,
+      "urlSecret": "ARCWELL_PAYER_VS_URL",
       "node": "payer",
       "group": "Partners",
       "for": "The eligibility systems of the health plans",
@@ -187,6 +189,7 @@
       "key": "npi",
       "name": "arcwell-npi-registry",
       "id": 375014,
+      "urlSecret": "ARCWELL_NPI_VS_URL",
       "node": "npi",
       "group": "Partners",
       "for": "The CMS NPI registry (NPPES)",
@@ -196,6 +199,7 @@
       "key": "clearinghouse",
       "name": "arcwell-clearinghouse",
       "id": 375013,
+      "urlSecret": "ARCWELL_CLEARINGHOUSE_VS_URL",
       "node": "ch",
       "group": "Partners",
       "for": "The EDI clearinghouse (277CA and 835 delivery)",
@@ -205,6 +209,7 @@
       "key": "bank",
       "name": "arcwell-bank-ach",
       "id": 375011,
+      "urlSecret": "ARCWELL_BANK_VS_URL",
       "node": "bank",
       "group": "Partners",
       "for": "The bank that sends the ACH payments",
@@ -214,6 +219,7 @@
       "key": "clinical-review",
       "name": "arcwell-clinical-review",
       "id": 375012,
+      "urlSecret": "ARCWELL_CLINICAL_REVIEW_VS_URL",
       "node": "rev",
       "group": "Internal APIs",
       "for": "clinical-review-service (in development)",
@@ -348,14 +354,14 @@
         "id": 16086137,
         "name": "arcwell-claims-surge",
         "title": "Claims surge load test",
-        "desc": "Clearinghouse 837P batches (5 users) and provider portal journeys (20 users) for 5 minutes. The engine runs on the private location next to the environment “drivelink”, so no tunnel is necessary. Script: demos/arcwell/tests/performance/claims-surge.yml.",
+        "desc": "Clearinghouse 837P batches (5 users) and provider portal journeys (20 users) for 5 minutes. The engine runs on the private location next to the environment “dev”, so no tunnel is necessary. Script: demos/arcwell/tests/performance/claims-surge.yml.",
         "why": "Start it in BlazeMeter, or with demos/arcwell/tests/performance/bzm.py run. It uses BlazeMeter engine time."
       }
     ]
   },
   "perfecto": {
     "title": "AI tests of the portals",
-    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of drivelink-vs. Steps: demos/arcwell/tests/perfecto/scenarios.md. Scenario 3 uses one visit of Daniel Kim each run. Reset in Demo Control, never in a scenario.",
+    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of staging. Steps: demos/arcwell/tests/perfecto/scenarios.md. Scenario 3 uses one visit of Daniel Kim each run. Reset in Demo Control, never in a scenario.",
     "suites": [
       {
         "id": 781,

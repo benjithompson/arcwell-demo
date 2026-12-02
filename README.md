@@ -62,11 +62,11 @@ person or a real company.
 ## Run it
 
 ```sh
-platform/bin/env up --name drivelink --arcwell on      # adds Arcwell to the environment "drivelink"
-platform/bin/env up --name drivelink --arcwell off     # removes the 6 containers; the databases stay
+platform/bin/env up --name dev --arcwell on      # adds Arcwell to the environment "dev"
+platform/bin/env up --name dev --arcwell off     # removes the 6 containers; the databases stay
 ```
 
-Or use Demo Control: select the app **Arcwell Health** in the Menu, then **Admin console → Test environments → Turn on**.
+Or use Demo Control: select the demo **Arcwell Health** in the Menu, then **Admin console → Arcwell Health → Overview → Turn on**.
 
 | Address | What |
 | --- | --- |
@@ -112,12 +112,12 @@ has the ids, the rules, the differences from the real side and the measured resu
 | `arcwell-clinical-review` | clinical-review-service (not built) | `--arcwell-clinical-review virtual` | `ARCWELL_CLINICAL_REVIEW_VS_URL` |
 
 ```sh
-platform/bin/env up --name drivelink --arcwell-partners virtual      # the services call the partner virtual services
-platform/bin/env up --name drivelink --arcwell-portal-api virtual    # /arcwell/api goes to arcwell-portal-api
-platform/bin/env up --name drivelink --arcwell-clinical-review virtual   # clinical-review-service is arcwell-clinical-review
+platform/bin/env up --name dev --arcwell-partners virtual      # the services call the partner virtual services
+platform/bin/env up --name dev --arcwell-portal-api virtual    # /arcwell/api goes to arcwell-portal-api
+platform/bin/env up --name dev --arcwell-clinical-review virtual   # clinical-review-service is arcwell-clinical-review
 ```
 
-Or use Demo Control: app **Arcwell Health**, **Admin console → Virtual services**. After a change to `portal.py` or
+Or use Demo Control: **Admin console → Arcwell Health → Services**. After a change to `portal.py` or
 `partner_sim.py`, write the contracts again (`cd services && python3 ../contracts/export.py`), record the portal API
 again and apply (`virtual-services/build.py record`, then `apply`).
 
@@ -153,7 +153,7 @@ about 450 per minute at full load (inferred from the think times).
 
 Application "Arcwell Health portal" (466) in Autonomous Testing, environment "Arcwell portal – Chrome desktop" (639,
 Chrome on Windows 11). The browser must reach the portal, so step 1 of each scenario opens the public tunnel of
-`drivelink-vs`, where Arcwell is on (random secrets; `env expose` refuses dev secrets). When the tunnel host changes,
+`staging`, where Arcwell is on (random secrets; `env expose` refuses dev secrets). When the tunnel host changes,
 edit step 1 of scenarios 2412, 2413 and 2414 and the URL of environment 639.
 
 ## Not in this demo
