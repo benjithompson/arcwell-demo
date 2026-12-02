@@ -1,0 +1,154 @@
+# Arcwell Health: the whole environment of the demo. A specialty health benefits platform: members, a practitioner
+# network, EDI claims (837P), adjudication, provider payments (ACH and 835 remittance advice).
+# Owner: the Arcwell Platform team.
+#
+# Start it with Demo Control: bin/env up --name arcwell (the Compose project name is the environment name).
+# By hand: GATEWAY_PORT=18200 JWT_SECRET=... TEST_DATA_KEY=... docker compose -p arcwell up -d --build --wait
+#
+# Only the gateway publishes a port on the host. The six Arcwell containers run one image (one build); SERVICE
+# selects the service. Seams: env.seams and env.vars of demo.json ("bin/env help" lists the options).
+name: arcwell
+
+x-arcwell: &arcwell
+  image: arcwell/services:local
+  build:
+    context: .
+    dockerfile: services/Dockerfile
+  restart: unless-stopped
+  init: true
+
+x-arcwell-env: &arcwell-env
+  PORT: "8080"
+  JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  MEMBER_URL: http://arcwell-member:8080
+  PROVIDER_URL: http://arcwell-provider:8080
+  CLAIMS_URL: http://arcwell-claims:8080
+  PAYMENTS_URL: http://arcwell-payments:8080
+
+services:
+  # --- the way in ---------------------------------------------------------------------------------------------
+  # nginx. gateway/render.sh writes the routes from the variables at start: /arcwell, /arcwell/api (Portal API seam),
+  # /arcwell/edi/*, /arcwell/qe/test-data (X-Test-Data-Key).
+  gateway:
+    image: arcwell/gateway:local
+    build: ./gateway
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-18200}:8000"
+    environment:
+      TEST_DATA_KEY: ${TEST_DATA_KEY:-dev-test-data-key}
+      ARCWELL_PORTAL_API_MODE: ${ARCWELL_PORTAL_API_MODE:-services}
+      ARCWELL_PORTAL_API_VIRTUAL_URL: ${ARCWELL_PORTAL_API_VIRTUAL_URL:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-1200}
+
+  # --- data and events ----------------------------------------------------------------------------------------
+  # infra/postgres-init.sql makes the 4 Arcwell databases and their roles when the volume is new.
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres-init.sql:/docker-entrypoint-initdb.d/10-arcwell.sql:ro
+    healthcheck:
+      # Over TCP: during the first start, the init server listens on the socket only.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d arcwell_payments"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  # Redpanda (Kafka API). The topics (arcwell.*) are made on first use.
+  kafka:
+    image: redpandadata/redpanda:v24.2.7
+    restart: unless-stopped
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=1G
+      - --overprovisioned
+      - --kafka-addr=internal://0.0.0.0:9092
+      - --advertise-kafka-addr=internal://kafka:9092
+    volumes:
+      - kafkadata:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      retries: 30
+
+  # --- the Arcwell services -----------------------------------------------------------------------------------
+  # The local stand-in for the health plans, the NPI registry, the clearinghouse, the bank and clinical-review-service.
+  arcwell-partner-sim:
+    <<: *arcwell
+    environment:
+      SERVICE: partner-sim
+      PORT: "8080"
+
+  arcwell-provider:
+    <<: *arcwell
+    environment:
+      <<: *arcwell-env
+      SERVICE: provider
+      DATABASE_URL: postgres://arcwell_network:arcwell_network@postgres:5432/arcwell_network
+      NPI_BASE_URL: ${ARCWELL_NPI_BASE_URL:-http://arcwell-partner-sim:8080}
+    depends_on:
+      postgres: { condition: service_healthy }
+      arcwell-partner-sim: { condition: service_healthy }
+
+  arcwell-member:
+    <<: *arcwell
+    environment:
+      <<: *arcwell-env
+      SERVICE: member
+      DATABASE_URL: postgres://arcwell_member:arcwell_member@postgres:5432/arcwell_member
+      PAYER_BASE_URL: ${ARCWELL_PAYER_BASE_URL:-http://arcwell-partner-sim:8080}
+    depends_on:
+      postgres: { condition: service_healthy }
+      arcwell-partner-sim: { condition: service_healthy }
+
+  arcwell-claims:
+    <<: *arcwell
+    environment:
+      <<: *arcwell-env
+      SERVICE: claims
+      DATABASE_URL: postgres://arcwell_claims:arcwell_claims@postgres:5432/arcwell_claims
+      KAFKA_BROKERS: kafka:9092
+      CLEARINGHOUSE_BASE_URL: ${ARCWELL_CLEARINGHOUSE_BASE_URL:-http://arcwell-partner-sim:8080}
+      CLINICAL_REVIEW_URL: ${ARCWELL_CLINICAL_REVIEW_URL:-http://arcwell-partner-sim:8080}
+    depends_on:
+      arcwell-member: { condition: service_healthy }
+      arcwell-provider: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+
+  arcwell-payments:
+    <<: *arcwell
+    environment:
+      <<: *arcwell-env
+      SERVICE: payments
+      DATABASE_URL: postgres://arcwell_payments:arcwell_payments@postgres:5432/arcwell_payments
+      KAFKA_BROKERS: kafka:9092
+      BANK_BASE_URL: ${ARCWELL_BANK_BASE_URL:-http://arcwell-partner-sim:8080}
+      CLEARINGHOUSE_BASE_URL: ${ARCWELL_CLEARINGHOUSE_BASE_URL:-http://arcwell-partner-sim:8080}
+      PAYMENT_RUN_INTERVAL_S: ${ARCWELL_PAYMENT_RUN_INTERVAL_S:-90}
+    depends_on:
+      arcwell-claims: { condition: service_healthy }
+
+  arcwell-portal:
+    <<: *arcwell
+    environment:
+      <<: *arcwell-env
+      SERVICE: portal
+    depends_on:
+      arcwell-member: { condition: service_healthy }
+      arcwell-provider: { condition: service_healthy }
+      arcwell-claims: { condition: service_started }
+      arcwell-payments: { condition: service_started }
+
+volumes:
+  pgdata:
+  kafkadata:
