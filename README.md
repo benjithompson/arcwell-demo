@@ -1,16 +1,23 @@
-# Arcwell Health: the second demo
+# Arcwell Health
+
+Arcwell Health is a standalone demo with its own environment. One command starts the whole stack: a gateway, a
+portal, 5 services, a partner stand-in, Postgres and Kafka. Only the gateway uses a port on your computer.
+
+```sh
+bin/env up --name arcwell        # build, start and wait until all containers are healthy
+```
+
+Then open `http://localhost:18200/arcwell/` and sign in as `maria.delgado@member.arcwell.test` with the password
+`demo-password`.
 
 Arcwell Health is a fictional **specialty health benefits** company. Health plans pay Arcwell to run their
 chiropractic, physical therapy, acupuncture, massage and fitness benefits: the practitioner network, eligibility,
 claims (EDI), medical necessity review and the payments to the practitioners. The demo shows where Perfecto,
-BlazeMeter (performance, Test Data, Service Virtualization) and Delphix remove the blockers of that business, in the
-same way as the DriveLink demo.
+BlazeMeter (performance, Test Data, Service Virtualization) and Delphix remove the blockers of that business.
 
-Arcwell runs **inside a DriveLink environment**. It adds 6 small containers and uses the gateway, Postgres and Kafka
-that are already there, with its own routes, databases and topics.
-
-Demo Control manages it from [demo.json](demo.json) (on or off, 3 seams, 6 virtual services, API tests, EDI batch,
-data packs, Perfecto links) and [control/](control/) (the diagram and the page module). Arcwell has no server plug-in.
+Demo Control manages the demo from [demo.json](demo.json) and [control/](control/). demo.json has the environment
+(compose file, secrets, health, data packs, summary), 3 seams, 6 virtual services, the API tests, the EDI batch, the
+data packs and the Perfecto links. control/ has the diagram and the page module. Arcwell has no server plug-in.
 
 Every member, practitioner, claim, NPI and payment is synthetic. No name, address or identifier comes from a real
 person or a real company.
@@ -37,18 +44,49 @@ person or a real company.
 | payments-service | Payments | Reads the claim events, pays practitioners by ACH every 90 s, builds the 835 remittance advice | [services/app/payments.py](services/app/payments.py) |
 | arcwell-partner-sim | Quality Engineering | Local stand-in for the health plans, the NPI registry, the clearinghouse, the bank, and clinical-review-service | [services/app/partner_sim.py](services/app/partner_sim.py) |
 | X12 module | Claims | 837P, 999, 277CA, 835, 270/271, 834 (the subset that the flows use) | [services/app/x12.py](services/app/x12.py) |
-| Gateway routes | Arcwell teams | `/arcwell`, `/arcwell/api`, `/arcwell/edi/837`, `/arcwell/edi/270`, `/arcwell/edi/834`, `/arcwell/qe/test-data` (only when Arcwell is on) | [gateway.yml](gateway.yml) |
-| Compose overlay | Platform | The 6 containers and the database setup | [compose.arcwell.yml](../../platform/environments/compose.arcwell.yml) |
+| Gateway | Platform | nginx. The only way in. It writes its routes from the environment variables at start | [gateway/render.sh](gateway/render.sh) |
+| Database setup | Platform | The 4 databases and their roles, made when the Postgres volume is new | [infra/postgres-init.sql](infra/postgres-init.sql) |
+| Environment | Platform | All containers, volumes and health checks | [compose.yml](compose.yml) |
+| `bin/env` | Platform | Runs the environment engine of Demo Control for this demo | [bin/env](bin/env) |
 
-### What it shares with DriveLink, and what it costs
+### The environment
 
-| Resource | Arcwell adds | Shared with DriveLink |
+[compose.yml](compose.yml) has 9 containers and 2 named volumes (`pgdata`, `kafkadata`). Each long-running
+container has a health check, so `up --wait` returns when the stack is ready.
+
+| Container | Image | Port on your computer | Memory (measured, idle) |
+| --- | --- | --- | --- |
+| `gateway` | `arcwell/gateway:local` (nginx 1.27, 50 MB) | `GATEWAY_PORT` (default 18200) → 8000 | 10 MiB |
+| `arcwell-portal`, `-member`, `-provider`, `-claims`, `-payments`, `-partner-sim` | `arcwell/services:local` (one image, 175 MB; `SERVICE` selects the service) | none | 44–49 MiB each |
+| `postgres` | `postgres:17-alpine` | none | 46 MiB |
+| `kafka` | `redpandadata/redpanda:v24.2.7` (Kafka API) | none | 237 MiB |
+
+The total is about 510 MiB (measured with `docker stats` on 2026-12-02).
+
+### The gateway
+
+The gateway is nginx. At start, [gateway/render.sh](gateway/render.sh) writes the routes from the environment
+variables. If a variable is not valid, the container stops and its log tells why.
+
+| Route | Goes to | Notes |
 | --- | --- | --- |
-| Containers | 6 (one image, `SERVICE` selects the service) and a one-shot database setup | Gateway, Postgres, Kafka, the network |
-| Memory | About 277 MiB for the 6 containers (measured with `docker stats`, idle) | — |
-| Disk | One image of 176 MB (measured). It uses the same base and Python layers as the DriveLink Python services. | — |
-| Data | 4 databases: `arcwell_member`, `arcwell_network`, `arcwell_claims`, `arcwell_payments` | The Postgres container and volume |
-| Events | Topic `arcwell.claims.adjudicated` | The Kafka container |
+| `/arcwell` | arcwell-portal | The web app and its API |
+| `/arcwell/api` | arcwell-portal, or the virtual service `arcwell-portal-api` | Seam "Portal API". With `virtual`, HTTPS to `ARCWELL_PORTAL_API_VIRTUAL_URL`, with the Host header and SNI of that URL. Timeouts 10 s (connect) and 30 s. |
+| `POST /arcwell/edi/837` | arcwell-claims | Read timeout 120 s. Other methods go to the portal. |
+| `POST /arcwell/edi/270`, `POST /arcwell/edi/834` | arcwell-member | Other methods go to the portal. |
+| `/arcwell/qe/test-data` | arcwell-member | Needs the header `X-Test-Data-Key`. The gateway removes the header before it sends the request on. |
+| `/gateway/health` | the gateway | The health check of the container |
+| Any other path | the gateway | 404 |
+
+On every route, the gateway also does these things:
+
+- It sends `X-Correlation-Id` to the service and back to the client. If the client sends none, it makes one.
+- It sends `X-Gateway-Route` (the route name) back to the client.
+- It answers its own errors (401, 404, 413, 429, 502, 503, 504) as `application/problem+json`, in the shape of the
+  Arcwell services. Errors from the services pass through unchanged.
+- It limits each client IP to `RATE_LIMIT_PER_MINUTE` requests per minute (default 1200; 0 turns the limit off).
+- It accepts request bodies up to 64 MB.
+- It reads the Docker DNS again every 5 s, so a service that restarts gets its new address.
 
 ### Adjudication, in order
 
@@ -61,18 +99,49 @@ person or a real company.
 
 ## Run it
 
+You need Docker and [Demo Control](https://github.com/benjithompson/demo-control) in `../demo-control` (or set
+`DEMO_CONTROL_DIR`). Demo Control finds this demo through `DEMO_DIRS` in its `control.local.properties`.
+
 ```sh
-platform/bin/env up --name dev --arcwell on      # adds Arcwell to the environment "dev"
-platform/bin/env up --name dev --arcwell off     # removes the 6 containers; the databases stay
+bin/env up --name arcwell                 # build and start; the first up of a name makes random secrets
+bin/env up --name arcwell --dev-secrets   # use the dev secrets (local use only)
+bin/env status --name arcwell
+bin/env key --name arcwell                # print the test data key
+bin/env pack active-member --name arcwell # make a data pack
+bin/env down --name arcwell               # stop; add --volumes to delete the data too
 ```
 
-Or use Demo Control: select the demo **Arcwell Health** in the Menu, then **Admin console → Arcwell Health → Overview → Turn on**.
+Or use Demo Control: select the demo **Arcwell Health** in the Menu, then **Admin console → Arcwell Health →
+Overview**, and start the environment there.
+
+Without Demo Control, Docker Compose alone also works. Give the variables in the shell:
+
+```sh
+GATEWAY_PORT=18200 JWT_SECRET=dev-only-change-me TEST_DATA_KEY=dev-test-data-key \
+  docker compose -p arcwell up -d --build --wait
+```
+
+The stack reads these variables. Demo Control sets them from demo.json and from `secrets.properties`.
+
+| Variable | Default | What it sets |
+| --- | --- | --- |
+| `GATEWAY_PORT` | 18200 | The port of the gateway on your computer |
+| `JWT_SECRET` | `dev-only-change-me` | The key that signs the portal sessions |
+| `TEST_DATA_KEY` | `dev-test-data-key` | The key of `/arcwell/qe/test-data` |
+| `ARCWELL_PORTAL_API_MODE` | `services` | Seam "Portal API": `services` or `virtual` |
+| `ARCWELL_PORTAL_API_VIRTUAL_URL` | empty | The HTTPS URL of `arcwell-portal-api` (needed for `virtual`) |
+| `ARCWELL_PAYER_BASE_URL`, `ARCWELL_NPI_BASE_URL`, `ARCWELL_CLEARINGHOUSE_BASE_URL`, `ARCWELL_BANK_BASE_URL` | `http://arcwell-partner-sim:8080` | Seam "Upstream dependencies" |
+| `ARCWELL_CLINICAL_REVIEW_URL` | `http://arcwell-partner-sim:8080` | Seam "clinical-review-service" |
+| `ARCWELL_PAYMENT_RUN_INTERVAL_S` | 90 | The time between two payment runs |
+| `RATE_LIMIT_PER_MINUTE` | 1200 | The gateway limit for each client IP (0 = no limit) |
+| `LOG_LEVEL` | `info` | The log level of the services |
 
 | Address | What |
 | --- | --- |
-| `http://localhost:<gateway port>/arcwell/` | The portal |
+| `http://localhost:18200/arcwell/` | The portal |
+| `http://localhost:18200/arcwell/api/v1/health` | The health of the portal API |
 | `POST /arcwell/edi/837`, `/arcwell/edi/270`, `/arcwell/edi/834` | EDI, `Content-Type: text/plain` |
-| `POST /arcwell/qe/test-data/v1/packs` | Test data packs; header `X-Test-Data-Key` (`platform/bin/env key --name <env>`) |
+| `POST /arcwell/qe/test-data/v1/packs` | Test data packs; header `X-Test-Data-Key` (`bin/env key --name <env>`) |
 
 Accounts (password `demo-password` for all):
 
@@ -86,8 +155,8 @@ Accounts (password `demo-password` for all):
 
 ## Demo script (about 10 minutes)
 
-1. **The diagram.** Demo Control, demo **Arcwell Health**, view **Architecture**. Point at the shared gateway,
-   Postgres and Kafka: a second product on the same platform. Switch to **Layers** and select each **Show** button.
+1. **The diagram.** Demo Control, demo **Arcwell Health**, view **Architecture**. Point at the gateway, the five
+   services and their teams, and the upstream dependencies. Switch to **Layers** and select each **Show** button.
 2. **The member.** Sign in as Maria Delgado. Show the visits left, the fitness center and an explanation of benefits.
 3. **The clinic.** Sign in as Harborview. Check the eligibility of `AW100000103` (Hayes, 1971-01-27): not eligible,
    and the source line says the health plan answered in real time. Submit a claim for Maria: the decision shows
@@ -111,10 +180,12 @@ has the ids, the rules, the differences from the real side and the measured resu
 | `arcwell-bank-ach` | The bank | same | `ARCWELL_BANK_VS_URL` |
 | `arcwell-clinical-review` | clinical-review-service (not built) | `--arcwell-clinical-review virtual` | `ARCWELL_CLINICAL_REVIEW_VS_URL` |
 
+`secrets.properties` is in the repository root. Git ignores it.
+
 ```sh
-platform/bin/env up --name dev --arcwell-partners virtual      # the services call the partner virtual services
-platform/bin/env up --name dev --arcwell-portal-api virtual    # /arcwell/api goes to arcwell-portal-api
-platform/bin/env up --name dev --arcwell-clinical-review virtual   # clinical-review-service is arcwell-clinical-review
+bin/env up --name arcwell --arcwell-partners virtual          # the services call the partner virtual services
+bin/env up --name arcwell --arcwell-portal-api virtual        # /arcwell/api goes to arcwell-portal-api
+bin/env up --name arcwell --arcwell-clinical-review virtual   # clinical-review-service is arcwell-clinical-review
 ```
 
 Or use Demo Control: **Admin console → Arcwell Health → Services**. After a change to `portal.py` or
@@ -125,10 +196,10 @@ again and apply (`virtual-services/build.py record`, then `apply`).
 
 | Test | Where | Status |
 | --- | --- | --- |
-| API tests (13) | [tests/api/](tests/api/) · `GATEWAY_URL=… TEST_DATA_KEY=… uv run --with pytest --with httpx pytest demos/arcwell/tests/api` | Pass (measured, 0.6 s). Also pass with the partner virtual services (measured, 1.5 s). |
-| Conformance of the seams (46) | [virtual-services/conformance/](virtual-services/conformance/) | Pass on the virtual services and on the real side (measured) |
-| EDI batch | [tests/tools/edi_batch.py](tests/tools/edi_batch.py) | 25 claims in 0.3–0.4 s through the gateway (measured on this machine) |
-| Data pack | [tests/tools/pack.py](tests/tools/pack.py) | Works (measured) |
+| API tests (13) | [tests/api/](tests/api/) · `GATEWAY_URL=http://localhost:18200 TEST_DATA_KEY=… uv run --with pytest --with httpx pytest tests/api -q` | Pass on this stack (measured on 2026-12-02: 13 passed in 0.7 s). They also passed with the partner virtual services before the demo had its own environment (measured, 1.5 s). |
+| Conformance of the seams (46) | [virtual-services/conformance/](virtual-services/conformance/) | Pass on the virtual services and on the real side (measured on 2026-11-24) |
+| EDI batch | [tests/tools/edi_batch.py](tests/tools/edi_batch.py) | 25 claims in 0.3 s through the gateway (measured on 2026-12-02) |
+| Data pack | [tests/tools/pack.py](tests/tools/pack.py) | Works (measured on 2026-12-02) |
 | Claims surge load test | [tests/performance/](tests/performance/claims-surge.yml) · BlazeMeter test `arcwell-claims-surge` (16086137), project "Arcwell Health" (2618695) | Created. A local Taurus run at 3 users passed (measured: 38 samples, 0 errors). Not run in BlazeMeter yet. |
 | Perfecto AI scenarios | [tests/perfecto/scenarios.md](tests/perfecto/scenarios.md) · Autonomous Testing application 466 | Created: 3 scenarios, suites "Arcwell Health – Core" (781) and "Arcwell Health – Smoke" (782). Not run yet. |
 | Sample EDI files | [edi/](edi/) | 837P, 270 and 835 examples |
@@ -136,13 +207,14 @@ again and apply (`virtual-services/build.py record`, then `apply`).
 ### Claims surge load test in BlazeMeter
 
 [tests/performance/bzm.py](tests/performance/bzm.py) makes and updates the test. The default target is the
-environment `drivelink` through the private location "bzm-usage-audit-kind": the engine pod reaches the gateway at
-`172.26.0.1:18080`, so no tunnel is necessary and the dev secrets are acceptable.
+environment `arcwell` through the private location "bzm-usage-audit-kind". The engine pod reaches the gateway at
+`172.26.0.1:18200`, so no tunnel is necessary. This is inferred from the old setup on port 18080; it is not measured
+on port 18200 yet.
 
 ```sh
-demos/arcwell/tests/performance/bzm.py status
-demos/arcwell/tests/performance/bzm.py upload      # after a change to claims-surge.yml or to the target
-demos/arcwell/tests/performance/bzm.py run         # uses BlazeMeter engine time: 25 users, 5 minutes
+tests/performance/bzm.py status
+tests/performance/bzm.py upload      # after a change to claims-surge.yml or to the target
+tests/performance/bzm.py run         # uses BlazeMeter engine time: 25 users, 5 minutes
 ```
 
 The main file in BlazeMeter holds the test data key of the target environment. Every member of the workspace can read
@@ -152,9 +224,9 @@ about 450 per minute at full load (inferred from the think times).
 ### Perfecto AI suite
 
 Application "Arcwell Health portal" (466) in Autonomous Testing, environment "Arcwell portal – Chrome desktop" (639,
-Chrome on Windows 11). The browser must reach the portal, so step 1 of each scenario opens the public tunnel of
-`staging`, where Arcwell is on (random secrets; `env expose` refuses dev secrets). When the tunnel host changes,
-edit step 1 of scenarios 2412, 2413 and 2414 and the URL of environment 639.
+Chrome on Windows 11). The browser must reach the portal, so step 1 of each scenario opens the public tunnel of an
+Arcwell environment with random secrets (`bin/env expose` refuses dev secrets). When the tunnel host changes, edit
+step 1 of scenarios 2412, 2413 and 2414 and the URL of environment 639.
 
 ## Not in this demo
 
