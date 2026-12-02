@@ -8,12 +8,12 @@ Commands:
   status   the test, its files, its load, and the last run
   run      start the test, wait for the end, print the result (uses BlazeMeter engine time)
 
-The default target is the environment "drivelink" through the private location "bzm-usage-audit-kind": the
+The default target is the environment "dev" through the private location "bzm-usage-audit-kind": the
 engine pod reaches the gateway at 172.26.0.1:18080 (the kind Docker network), so no tunnel is necessary.
 For cloud engines, pass the public host of an environment with random secrets: --host <host> --port 443 --protocol https.
 
 The test data key goes into the main file in BlazeMeter, so every member of the workspace can read it. The
-default environment "drivelink" uses the dev key. Use a key of a demo environment only.
+default environment "dev" uses the dev key. Use a key of a demo environment only.
 
 Credentials: env BLAZEMETER_API_KEY = path to a JSON file with "id" and "secret". Default: api-key.json in the
 repository root. The script never prints the key. Standard library only.
@@ -158,7 +158,7 @@ def cmd_run(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("command", choices=["create", "upload", "status", "run"])
-    ap.add_argument("--env", default="drivelink", help="environment that holds the test data key (default drivelink)")
+    ap.add_argument("--env", default="dev", help="environment that holds the test data key (default dev)")
     ap.add_argument("--host", default="172.26.0.1")
     ap.add_argument("--port", default="18080")
     ap.add_argument("--protocol", default="http")

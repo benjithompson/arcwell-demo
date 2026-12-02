@@ -98,5 +98,5 @@ Measured on 2026-11-24.
 ## Cost
 
 A running virtual service uses the SV allowance of the account. The six are left `RUNNING`. Stop them with
-`./build.py stop` when no environment uses them, or on the Virtual services page of Demo Control (app Arcwell
-Health). They keep no state, so a stop loses nothing.
+`./build.py stop` when no environment uses them, or in Demo Control (Admin console → Arcwell
+Health → Services). They keep no state, so a stop loses nothing.
