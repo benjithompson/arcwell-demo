@@ -73,6 +73,8 @@ cat <<EOF
 # Portal API mode: $MODE.
 
 # The correlation id: the one of the client, else a new one. It goes to the service and back to the client.
+# A random test data key has 64 characters: the map needs bigger hash buckets than the default (64).
+map_hash_bucket_size 256;
 map \$http_x_correlation_id \$cid { "" \$request_id; default \$http_x_correlation_id; }
 map \$http_x_forwarded_proto \$fwd_proto { "" \$scheme; default \$http_x_forwarded_proto; }
 map \$http_x_forwarded_host \$fwd_host { "" \$http_host; default \$http_x_forwarded_host; }
