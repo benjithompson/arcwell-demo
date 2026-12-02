@@ -12,7 +12,7 @@ synthetic member or provider works without a data load (see the rules in each fu
 Scenarios (header X-Scenario): payer-slow, payer-down, clearinghouse-down, bank-reject, review-pend, review-deny,
 review-down, npi-not-found.
 
-The BlazeMeter virtual services (contracts in demos/arcwell/contracts) follow the same rules.
+The BlazeMeter virtual services (contracts in contracts/) follow the same rules.
 """
 
 from __future__ import annotations

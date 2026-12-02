@@ -8,12 +8,12 @@ Commands:
   status   the test, its files, its load, and the last run
   run      start the test, wait for the end, print the result (uses BlazeMeter engine time)
 
-The default target is the environment "dev" through the private location "bzm-usage-audit-kind": the
-engine pod reaches the gateway at 172.26.0.1:18080 (the kind Docker network), so no tunnel is necessary.
+The default target is the environment "arcwell" (gateway port 18200) through the private location "bzm-usage-audit-kind":
+the engine pod reaches the gateway at 172.26.0.1:18200 (the kind Docker network), so no tunnel is necessary.
 For cloud engines, pass the public host of an environment with random secrets: --host <host> --port 443 --protocol https.
 
-The test data key goes into the main file in BlazeMeter, so every member of the workspace can read it. The
-default environment "dev" uses the dev key. Use a key of a demo environment only.
+The test data key goes into the main file in BlazeMeter, so every member of the workspace can read it. Use
+the key of a demo environment only.
 
 Credentials: env BLAZEMETER_API_KEY = path to a JSON file with "id" and "secret". Default: api-key.json in the
 repository root. The script never prints the key. Standard library only.
@@ -57,7 +57,7 @@ def call(method, path, body=None, raw=None, ctype="application/json"):
 
 
 def test_data_key(env):
-    out = subprocess.run([str(ROOT / "platform" / "bin" / "env"), "key", "--name", env], capture_output=True, text=True)
+    out = subprocess.run([str(ROOT / "bin" / "env"), "key", "--name", env], capture_output=True, text=True)
     key = out.stdout.strip().splitlines()[-1] if out.returncode == 0 and out.stdout.strip() else ""
     if not key:
         sys.exit(f"No test data key for the environment {env}.")
@@ -103,14 +103,14 @@ def cmd_create(a):
     project = find(f"/projects?workspaceId={WORKSPACE}&limit=200", PROJECT_NAME)
     if project is None:
         project = call("POST", "/projects", {"name": PROJECT_NAME, "workspaceId": WORKSPACE,
-                                              "description": "Arcwell Health demo (demos/arcwell): load tests of the portal and the EDI claims"})
+                                              "description": "Arcwell Health demo: load tests of the portal and the EDI claims"})
         print(f"project {PROJECT_NAME}: {project['id']} (created)")
     else:
         print(f"project {PROJECT_NAME}: {project['id']} (exists)")
     test = find(f"/tests?projectId={project['id']}&limit=200", TEST_NAME)
     if test is None:
         test = call("POST", "/tests", {"name": TEST_NAME, "projectId": project["id"], "configuration": config(),
-                                        "description": "Clearinghouse 837P batches and provider portal journeys at Monday-morning volume. demos/arcwell/tests/performance"})
+                                        "description": "Clearinghouse 837P batches and provider portal journeys at Monday-morning volume. tests/performance of the Arcwell Health demo"})
         print(f"test {TEST_NAME}: {test['id']} (created)")
     else:
         print(f"test {TEST_NAME}: {test['id']} (exists)")
@@ -158,9 +158,9 @@ def cmd_run(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("command", choices=["create", "upload", "status", "run"])
-    ap.add_argument("--env", default="dev", help="environment that holds the test data key (default dev)")
+    ap.add_argument("--env", default="arcwell", help="environment that holds the test data key (default arcwell)")
     ap.add_argument("--host", default="172.26.0.1")
-    ap.add_argument("--port", default="18080")
+    ap.add_argument("--port", default="18200")
     ap.add_argument("--protocol", default="http")
     ap.add_argument("--location", default=OPL, help="BlazeMeter location id (default: the private location)")
     a = ap.parse_args()

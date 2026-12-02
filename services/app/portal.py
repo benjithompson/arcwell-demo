@@ -1,6 +1,6 @@
 """portal-bff: the Arcwell web portal (members and providers) and its API.
 
-Owner: Arcwell Digital team. The gateway routes /arcwell/ here. The web app (demos/arcwell/portal) calls
+Owner: Arcwell Digital team. The gateway routes /arcwell/ here. The web app (portal/) calls
 /arcwell/api/v1 on the same origin; the gateway can send that prefix to the BlazeMeter virtual service
 arcwell-portal-api instead (seam "Portal API"), so the web app can be tested without the services.
 Depends on: member-service, provider-service, claims-service, payments-service.

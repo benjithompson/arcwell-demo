@@ -3,7 +3,7 @@
 It makes an edi-batch data pack (synthetic members and an 837P file with one claim each), posts the file to
 /arcwell/edi/837, and prints the 999 result, the claim outcomes and the time (measured on this machine).
 
-    GATEWAY_URL=http://localhost:18080 TEST_DATA_KEY=... python3 demos/arcwell/tests/tools/edi_batch.py --claims 25
+    GATEWAY_URL=http://localhost:18200 TEST_DATA_KEY=... python3 tests/tools/edi_batch.py --claims 25
 """
 import argparse
 import collections

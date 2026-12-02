@@ -1,6 +1,6 @@
 """member-service: members, benefit plans, visit accumulators, eligibility (270/271) and enrollment (834).
 
-Owner: Arcwell Eligibility team. Database: arcwell_member (Postgres, shared with the DriveLink platform).
+Owner: Arcwell Eligibility team. Database: arcwell_member (the Postgres of the environment).
 Depends on: the health plan eligibility systems (partner, PAYER_BASE_URL), provider-service and claims-service
 (test data packs only).
 

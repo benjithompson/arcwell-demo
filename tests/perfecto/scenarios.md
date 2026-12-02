@@ -16,7 +16,7 @@ the rules of the `perfecto-ai-steps` skill. The scenarios exist in Autonomous Te
 The steps were uploaded verbatim and read back (2026-11-24). Not run yet: run the Smoke suite first, then Core.
 In Autonomous Testing, step 1 holds the real tunnel host instead of `<PUBLIC_URL>`.
 
-- **Target:** `<PUBLIC_URL>/arcwell/`. Open the public URL in Demo Control first (**Environments → Access for Perfecto and BlazeMeter cloud**; CLI: `platform/bin/env expose --apply`).
+- **Target:** `<PUBLIC_URL>/arcwell/`. Open the public URL in Demo Control first (**Environments → Access for Perfecto and BlazeMeter cloud**; CLI: `bin/env expose --apply`).
   The environment must use random secrets, because `env expose` refuses dev secrets.
 - **Browsers and devices:** desktop Chrome and Safari for the provider portal; an iPad and an Android phone for the
   member portal (many members are 65 or older and use a tablet).

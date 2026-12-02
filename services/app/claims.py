@@ -1,7 +1,7 @@
 """claims-service: claim intake (837P and the provider portal), adjudication, acknowledgments (999, 277CA).
 
-Owner: Arcwell Claims team. Database: arcwell_claims (Postgres, shared with the DriveLink platform).
-Event bus: publishes arcwell.claims.adjudicated (Kafka, shared with the DriveLink platform).
+Owner: Arcwell Claims team. Database: arcwell_claims (the Postgres of the environment).
+Event bus: publishes arcwell.claims.adjudicated (the Kafka of the environment).
 Depends on: member-service (eligibility, visits), provider-service (network status),
 clinical-review-service (medical necessity review: in development by another team, so a stand-in answers),
 and the clearinghouse (partner) for the 277CA claim acknowledgments.

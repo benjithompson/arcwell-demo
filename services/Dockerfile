@@ -1,5 +1,5 @@
 # Arcwell Health services: one image, one container per service. SERVICE selects the service.
-# Owner: Arcwell Platform team. Build context: demos/arcwell (the portal files are copied in too).
+# Owner: Arcwell Platform team. Build context: the repository root (the portal files are copied in too).
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

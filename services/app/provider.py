@@ -1,6 +1,6 @@
 """provider-service: the Arcwell practitioner network, credentialing, fitness centers and provider portal accounts.
 
-Owner: Arcwell Network team. Database: arcwell_network (Postgres, shared with the DriveLink platform).
+Owner: Arcwell Network team. Database: arcwell_network (the Postgres of the environment).
 Depends on: the NPI registry of CMS (NPPES, partner, NPI_BASE_URL) to verify each new practitioner.
 """
 

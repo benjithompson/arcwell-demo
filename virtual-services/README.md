@@ -24,7 +24,7 @@ HTTPS endpoint. A request that matches no transaction gets `404` `No match Found
 | `arcwell-clinical-review` | 449133 | 375012 | 6 | clinical-review-service (not built yet) | Rules | `ARCWELL_CLINICAL_REVIEW_VS_URL` |
 
 `build.py apply` writes the endpoints into `secrets.properties` (gitignored). No file in the repository has an
-endpoint or a key. `platform/bin/env up --arcwell-partners virtual`, `--arcwell-portal-api virtual` and `--arcwell-clinical-review virtual` read them.
+endpoint or a key. `bin/env up --arcwell-partners virtual`, `--arcwell-portal-api virtual` and `--arcwell-clinical-review virtual` read them.
 
 | File | Content |
 | --- | --- |
@@ -40,7 +40,7 @@ the key or the endpoints. Add `--only <target>` for one virtual service (`portal
 `clearinghouse`, `bank`, `clinical-review`).
 
 ```sh
-GATEWAY_URL=http://localhost:18080 ./build.py record   # record the portal API again (reads only)
+GATEWAY_URL=http://localhost:18200 ./build.py record   # record the portal API again (reads only)
 ./build.py plan                                         # write transactions.json; no BlazeMeter call
 ./build.py apply                                        # make or update, deploy, write the URLs
 ./build.py status
@@ -48,10 +48,10 @@ GATEWAY_URL=http://localhost:18080 ./build.py record   # record the portal API a
 uv run --with pytest python build.py test -q            # the conformance suite against the six
 ```
 
-The real side: run the suite in a container on the environment network.
+The real side: run the suite in a container on the network of the environment (`<name>_default`; here the environment `arcwell`).
 
 ```sh
-docker run --rm --network drivelink_default -v "$PWD/conformance:/conformance:ro" \
+docker run --rm --network arcwell_default -v "$PWD/conformance:/conformance:ro" \
   -e PAYER_URL=http://arcwell-partner-sim:8080 -e NPI_URL=http://arcwell-partner-sim:8080 \
   -e CLEARINGHOUSE_URL=http://arcwell-partner-sim:8080 -e BANK_URL=http://arcwell-partner-sim:8080 \
   -e CLINICAL_REVIEW_URL=http://arcwell-partner-sim:8080 -e PORTAL_API_URL=http://gateway:8000 \
@@ -91,7 +91,7 @@ Measured on 2026-11-24.
 | Target | Result |
 | --- | --- |
 | The six virtual services, `build.py test` | 46 passed in 16 s |
-| arcwell-partner-sim and the real portal API (environment `drivelink`) | 44 passed, 2 skipped (the claim submission, which changes data, and a scenario of the virtual service only) in 5 s |
+| arcwell-partner-sim and the real portal API (before the demo had its own environment) | 44 passed, 2 skipped (the claim submission, which changes data, and a scenario of the virtual service only) in 5 s |
 | The 13 Arcwell API tests ([../tests/api/](../tests/api/)) with `--arcwell-partners virtual` | 13 passed in 1.5 s. A new subscriber got the first name "Jordan": the payer virtual service answered. |
 | The portal suite through the gateway with `--arcwell-portal-api virtual` | 16 passed. In a browser, Maria's home page and a claim for Daniel Kim worked. |
 

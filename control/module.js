@@ -1,6 +1,8 @@
 /* Arcwell Health in Demo Control: the live diagram and the Show texts of the Arcwell Health demo.
    Owner: the Arcwell teams. Demo Control loads this file from ../demo.json (control.scripts). The admin panels
-   (on or off, the seams, the virtual services, the tests, the data packs) come from the manifest through window.DemoKit.
+   (the environment, the seams, the virtual services, the tests, the data packs) come from the manifest through window.DemoKit.
+   An environment belongs to one demo: the generic kit does not turn Arcwell on or off in it. Arcwell runs when its
+   environment runs.
    window.DEMO_PLUGINS.arcwell(ctx) -> { paint, SHOWS, SHOW, ANIM, INFO, ticker, status, hint, virtualInUse,
                                         buildAdmin, updateAdmin, buildEnvPanel, updateEnvPanel } */
 (function () {
@@ -11,8 +13,9 @@
     const { map, sleep } = ctx;
     const kit = window.DemoKit(ctx, ctx.manifest);
     const M = ctx.manifest;
-    /** The Arcwell state of an environment: on, health and the seams (the server fills in their defaults). */
-    const awOf = (e) => { const d = kit.st(e); return { ...d, ...d.seams }; };
+    /** The Arcwell state of an environment: on, health and the seams (the server fills in their defaults).
+        "on" is true when the environment runs (the server can still send it). */
+    const awOf = (e) => { const d = kit.st(e); return { ...d, ...d.seams, on: d.on ?? (!!e && e.running > 0) }; };
     const SVC = { pbff: "arcwell-portal", mem: "arcwell-member", prv: "arcwell-provider", clm: "arcwell-claims", pay: "arcwell-payments" };
     const VSK = { payer: "payer", npi: "npi", ch: "clearinghouse", bank: "bank", rev: "clinical-review" }; // diagram node -> virtual service key
     const SUITE = M.perfecto?.suites?.[0]?.name || "", LOAD = M.blazemeter?.tests?.[0]?.name || "";
@@ -33,13 +36,13 @@
       // clients
       const portal = ctx.cs(e, "arcwell-portal");
       const portalLive = on && portal === "ok";
-      map.setNode("mp", portalLive ? "ok" : "idle", on ? `localhost:${e.port}/arcwell/ · ${word[portal]}` : "Arcwell is not on in this environment");
-      map.setNode("pp", portalLive ? "ok" : "idle", on ? `Same portal, provider sign-in · ${word[portal]}` : "Arcwell is not on in this environment");
-      map.setNode("l-mp", portalLive ? "ok" : "idle", on ? `${word[portal]}` : "not on");
-      map.setNode("l-pp", portalLive ? "ok" : "idle", on ? `${word[portal]}` : "not on");
+      map.setNode("mp", portalLive ? "ok" : "idle", on ? `localhost:${e.port}/arcwell/ · ${word[portal]}` : "The environment is not running");
+      map.setNode("pp", portalLive ? "ok" : "idle", on ? `Same portal, provider sign-in · ${word[portal]}` : "The environment is not running");
+      map.setNode("l-mp", portalLive ? "ok" : "idle", on ? `${word[portal]}` : "not running");
+      map.setNode("l-pp", portalLive ? "ok" : "idle", on ? `${word[portal]}` : "not running");
       map.setNode("load", t.blazemeter ? "idle" : "err", t.blazemeter ? `${LOAD} · private location, no tunnel` : "Not set up · needs api-key.json");
       // the way in
-      map.setNode("gw", g, e ? `localhost:${e.port} · ${word[g]} · shared with DriveLink` : "No environment",
+      map.setNode("gw", g, e ? `localhost:${e.port} · ${word[g]} · nginx` : "No environment",
         { lines: [`/arcwell → ${pv ? "arcwell-portal-api" : "portal"}`, "/arcwell/edi → EDI", "/arcwell/qe → data"] });
       map.setNode("o-gw", g, e ? `localhost:${e.port} · ${word[g]}` : "no environment");
       map.setNode("pvs", pv ? ctx.vsState("portal-api") : "idle", pv ? `${ctx.vs("portal-api")} · /arcwell/api goes here` : `${ctx.vs("portal-api")} · not in use`, { virtual: pv });
@@ -51,12 +54,12 @@
       // services
       let up = 0;
       for (const [id, svc] of Object.entries(SVC)) {
-        if (!on) { off(id, "Not on in this environment"); continue; }
+        if (!on) { off(id, "The environment is not running"); continue; }
         const s = ctx.cs(e, svc); if (s === "ok") up++; map.setNode(id, s, word[s]);
       }
       if (on && pv && ctx.cs(e, SVC.pbff) === "ok") map.setNode("pbff", "ok", "serves the portal files only · /arcwell/api goes to arcwell-portal-api");
-      map.setNode("o-svc", !on ? "off" : up === 5 ? "ok" : up ? "warn" : "off", on ? `${up} of ${Object.keys(SVC).length} running` : "not on");
-      // data (shared with DriveLink)
+      map.setNode("o-svc", !on ? "off" : up === 5 ? "ok" : up ? "warn" : "off", on ? `${up} of ${Object.keys(SVC).length} running` : "not running");
+      // data and events
       const pg = ctx.cs(e, "postgres"), k = ctx.cs(e, "kafka");
       map.setNode("store", pg, on ? `4 Arcwell databases · ${word[pg]}` : word[pg]);
       map.setNode("bus", k, on ? `Topics arcwell.* · ${word[k]}` : word[k]);
@@ -71,7 +74,7 @@
       for (const id of ["payer", "npi", "ch", "bank"]) {
         map.setShown("v-" + id, on && virt); map.setShown("vs-" + id, on && virt);
         map.E["svc-" + id].to = virt ? "v-" + id : id;
-        if (!on) { off(id, "Not on in this environment"); off("v-" + id, "Not on in this environment"); continue; }
+        if (!on) { off(id, "The environment is not running"); off("v-" + id, "The environment is not running"); continue; }
         if (virt) map.setNode("v-" + id, ctx.vsState(VSK[id]), `BlazeMeter SV · ${ctx.vs(VSK[id])}`, { virtual: true });
         else map.setNode("v-" + id, sim, "");
         map.N["v-" + id].g.classList.toggle("sim", !virt);
@@ -84,7 +87,7 @@
       map.setUse("partners", on && !virt);
       // clinical-review-service is an Arcwell service that is not built yet (a row in the services). With BlazeMeter SV
       // on the seam, arcwell-clinical-review answers in its place; otherwise the row shows the service as planned.
-      if (!on) off("rev", "Not on in this environment");
+      if (!on) off("rev", "The environment is not running");
       const rv = aw.clinicalReview === "virtual";
       if (on) map.setNode("rev", rv ? ctx.vsState("clinical-review") : "idle", rv ? `BlazeMeter SV answers in its place · ${ctx.vs("clinical-review")}` : "Not built yet · claims-service calls it",
         { virtual: rv, title: rv ? "arcwell-clinical-review" : "clinical-review-service", tag: rv ? "BlazeMeter SV" : "Not built yet" });
@@ -95,12 +98,12 @@
       map.G.partners.g.querySelector(".t-grp").textContent = on && virt ? "REAL SYSTEMS" : "UPSTREAM DEPENDENCIES";
       map.G["seam-deps"].g.classList.toggle("g-sv", virt); // pink only when BlazeMeter SV answers on the seam
       map.G["seam-deps"].g.classList.toggle("no-tab", !virt);
-      map.setNode("o-ext", !on ? "off" : sim, on ? "Called by the services" : "not on", { sub: "Upstream dependencies" });
-      map.setNode("o-dev", !on ? "off" : sim, on ? "Called by claims-service" : "not on", { sub: "Not built yet" });
+      map.setNode("o-ext", !on ? "off" : sim, on ? "Called by the services" : "not running", { sub: "Upstream dependencies" });
+      map.setNode("o-dev", !on ? "off" : sim, on ? "Called by claims-service" : "not running", { sub: "Not built yet" });
       for (const id of ["perf", "perfecto"]) map.setNode(id, "idle", `Suite “${SUITE}” · 3 AI scenarios, Chrome`);
-      map.setNode("bzm", "idle", on ? `${LOAD} in BlazeMeter · EDI batch on this machine` : "Arcwell is not on");
-      map.setNode("td", on ? "ok" : "off", on ? `Ready · ${PACKS} pack templates in ${e.name}` : "Arcwell is not on");
-      map.setNode("tdsrc", on ? "ok" : "off", on ? "Publishes packs through /arcwell/qe" : "Arcwell is not on");
+      map.setNode("bzm", "idle", on ? `${LOAD} in BlazeMeter · EDI batch on this machine` : "The environment is not running");
+      map.setNode("td", on ? "ok" : "off", on ? `Ready · ${PACKS} pack templates in ${e.name}` : "The environment is not running");
+      map.setNode("tdsrc", on ? "ok" : "off", on ? "Publishes packs through /arcwell/qe" : "The environment is not running");
       const vsRun = (M.virtualServices || []).filter((v) => ctx.vs(v.key) === "RUNNING").length;
       map.setNode("sv", vsRun ? "sv" : "idle", `${vsRun} of ${(M.virtualServices || []).length} virtual services running`, { virtual: !!vsRun });
     }
@@ -201,16 +204,16 @@
       mp: "Member portal · Digital team. Members see their benefits and visits left, find in-network care, read their explanation of benefits and use the fitness program.",
       pp: "Provider portal · Digital team. Clinic staff check eligibility, submit claims, follow clinical review and read their payments (835).",
       load: "BlazeMeter load engines · virtual users that send claim files (837P) and portal journeys through the gateway (BlazeMeter test arcwell-claims-surge). In production, clearinghouses send the claim files. In staging, the load engines send synthetic ones, made by Test Data. With Test Data, each virtual user uses the member of its own data pack.",
-      pvs: "arcwell-portal-api · on the API seam between the gateway and portal-bff. The BlazeMeter virtual service of the portal API: recorded answers for the demo accounts. Contract: demos/arcwell/contracts/portal-api.openapi.json.",
-      gw: "API gateway (Kong) · the same gateway as DriveLink, with the /arcwell routes. Arcwell adds no gateway of its own.",
+      pvs: "arcwell-portal-api · on the API seam between the gateway and portal-bff. The BlazeMeter virtual service of the portal API: recorded answers for the demo accounts. Contract: contracts/portal-api.openapi.json.",
+      gw: "API gateway (nginx) · Arcwell Platform team. The only way in: /arcwell for the portal, /arcwell/api for the portal API, /arcwell/edi for claim files, /arcwell/qe for test data (with the test data key).",
       pbff: "portal-bff · Digital team. Serves the portal and joins the service calls for it.",
       tdsrc: "BlazeMeter Test Data (planned) · the BlazeMeter test arcwell-claims-surge makes one pack per iteration through the same /arcwell/qe route today. With BlazeMeter Test Data, the orchestration calls /arcwell/qe once for each virtual user before the run; member-service makes a pack with no PHI: a member, a plan with visits left and an 837P file. Each virtual user sends the claims of its own member, and the packs are deleted after the run. Select Show → Test Data to see the steps.",
       mem: "member-service · Eligibility team. Members, plans, visits used, real-time eligibility with the health plan (270/271), enrollment files (834), test data packs.",
       prv: "provider-service · Network team. The practitioner network, credentialing with the NPI registry, fitness centers.",
       clm: "claims-service · Claims team. 837P intake, adjudication (network, eligibility, visit limit, clinical review, fee schedule), 999 and 277CA acknowledgments.",
       pay: "payments-service · Payments team. Reads the claim events, pays providers by ACH every cycle and sends the 835 remittance advice.",
-      store: "Postgres · the same Postgres as DriveLink, with 4 Arcwell databases: arcwell_member, arcwell_network, arcwell_claims, arcwell_payments. With Perforce Delphix (not in this demo), this database is a masked, virtual copy of production. The services use it directly.",
-      bus: "Kafka · the same event bus as DriveLink. claims-service publishes arcwell.claims.adjudicated; payments-service reads it.",
+      store: "Postgres · the database of the Arcwell environment, with 4 databases: arcwell_member, arcwell_network, arcwell_claims, arcwell_payments. With Perforce Delphix (not in this demo), this database is a masked, virtual copy of production. The services use it directly.",
+      bus: "Kafka (Redpanda) · the event bus of the Arcwell environment. claims-service publishes arcwell.claims.adjudicated; payments-service reads it.",
       dlpx: "Perforce Delphix (not in this demo) · makes the database of a test environment: a masked, virtual copy of the production databases, for tests that need production-like volume. Delphix is not in the request path: the services use the copy as their Postgres.",
       payer: "Health plan eligibility systems · more than 70 client health plans, each with its own system. Their test environments are rare and their test data does not match Arcwell's.",
       npi: "NPI registry (CMS NPPES) · provider-service checks each new practitioner. The public registry has no test records.",
@@ -222,9 +225,9 @@
       "v-ch": "Upstream dependencies seam · arcwell-clearinghouse (BlazeMeter SV) takes the 277CA and the 835 files.",
       "v-bank": "Upstream dependencies seam · arcwell-bank-ach (BlazeMeter SV) takes the ACH credits of payments-service.",
       "l-mp": "Member portal · Digital team.", "l-pp": "Provider portal · Digital team.",
-      "o-gw": "API gateway · shared with DriveLink. /arcwell for the portal, /arcwell/edi for claim files, /arcwell/qe for test data.",
+      "o-gw": "API gateway · Arcwell Platform team. /arcwell for the portal, /arcwell/edi for claim files, /arcwell/qe for test data.",
       "o-svc": "5 services, one team each: portal-bff, member-service, provider-service, claims-service, payments-service.",
-      "o-data": "Postgres and Kafka · shared with DriveLink. Arcwell adds databases and topics, not containers.",
+      "o-data": "Postgres and Kafka · the data and the events of the Arcwell environment: 4 databases and the arcwell.* topics.",
       "o-ext": "Upstream dependencies · the health plans, the NPI registry, the clearinghouse and the bank belong to other companies.",
       "o-dev": "clinical-review-service · not built yet. Only its contract exists.",
       "s-asv": "Virtual service on the API seam · arcwell-portal-api answers the portal's /arcwell/api calls when the gateway routes to it. Select Detailed to see it.",
@@ -235,9 +238,9 @@
       "s-perf": "Perfecto · outside the portals. Plain-language AI tests run the member portal and the provider portal in real browsers.",
       "s-cli": "Portals · the member portal and the provider portal (Digital team). Perfecto tests them from outside.",
       "s-bzm": "BlazeMeter · load tests send synthetic claim files (837P) and portal journeys through the gateway. In production, clearinghouses send the claim files. Test data packs give each virtual user its own member.",
-      "s-gw": "API gateway (Kong) · the same gateway as DriveLink, with the /arcwell routes.",
-      "s-bus": "Kafka · the event bus of DriveLink, with the arcwell.* topics.",
-      "s-db": "Postgres · the database of DriveLink, with the 4 Arcwell databases. With Perforce Delphix (not in this demo), it is a masked, virtual copy of production.",
+      "s-gw": "API gateway (nginx) · the only way in, with the /arcwell routes.",
+      "s-bus": "Kafka (Redpanda) · the event bus of the Arcwell environment, with the arcwell.* topics.",
+      "s-db": "Postgres · the database of the Arcwell environment, with 4 databases. With Perforce Delphix (not in this demo), it is a masked, virtual copy of production.",
       "s-dlpx": "Perforce Delphix (not in this demo) · makes the database of a test environment: a masked, virtual copy of production. The services use the copy directly.",
     };
     for (const [k, s] of Object.entries(SHOWS)) INFO[k === "dlpx" ? "dx" : k] = s.text;
@@ -245,9 +248,9 @@
     function ticker() {
       const e = ctx.env();
       if (!e) return "No environment yet.";
-      if (!awOf(e).on) return `Arcwell Health is not on in ${e.name}. Turn its stack on in the admin console: Arcwell Health → Overview.`;
+      if (!awOf(e).on) return `The environment ${e.name} is not running. Start the environment in the admin console: Arcwell Health → Overview.`;
       const up = Object.values(SVC).filter((s) => ctx.cs(e, s) === "ok").length, v = kit.virtualInUse(e) || [];
-      return `${up} of ${Object.keys(SVC).length} Arcwell services running in ${e.name} · on the gateway, Postgres and Kafka of DriveLink · ${v.length ? "virtual services: " + v.join(", ") : "no virtual services"}. Select a part to learn what it is.`;
+      return `${up} of ${Object.keys(SVC).length} Arcwell services running in ${e.name} · ${v.length ? "virtual services: " + v.join(", ") : "no virtual services"}. Select a part to learn what it is.`;
     }
 
     /* ---------- admin: every panel comes from the manifest (DemoKit) ---------- */

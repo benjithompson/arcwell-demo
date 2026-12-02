@@ -1,7 +1,7 @@
 """Write the OpenAPI contracts of the Arcwell seams from the code, so the BlazeMeter virtual services and the
 services cannot drift apart. Run it after a change to portal.py or partner_sim.py:
 
-    cd demos/arcwell/services && python3 ../contracts/export.py
+    cd services && python3 ../contracts/export.py
 """
 import json
 import os

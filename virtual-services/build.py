@@ -11,7 +11,7 @@ Targets (--only, default all):
 
 Commands:
   record    record the answers of the real portal API of a running environment into recorded/portal-api/
-            (GATEWAY_URL, default http://localhost:18080). It only reads: no claim, no enrollment.
+            (GATEWAY_URL, default http://localhost:18200). It only reads: no claim, no enrollment.
   plan      write transactions.json; no BlazeMeter call
   apply     plan, then for each target: find or make the service, sync the transactions by name, find or make
             the virtual service, assign the transactions, deploy (or configure), wait until it answers, and
@@ -48,7 +48,7 @@ SECRETS = ROOT / "secrets.properties"
 RECORDED = HERE / "recorded" / "portal-api"
 WORKSPACE = 2194183  # account "BlazeMeter SE Demo" (291446), workspace "Ben T"
 PREFIX = "arcwell "
-VS_SETTINGS = {  # BlazeMeter cloud, US East, HTTPS endpoint, no match -> 404 (as the DriveLink virtual services)
+VS_SETTINGS = {  # BlazeMeter cloud, US East, HTTPS endpoint, no match -> 404 (as the other BlazeMeter virtual services of Demo Control)
     "harborId": "5c544422c7dc9735767b23ce",
     "shipId": "5d3ccab3526ad28f53205574",
     "endpointPreference": "HTTPS",
@@ -84,7 +84,7 @@ TOKEN = {k: f"vs-{k}-session" for k in ACCOUNTS}
 LIST_MAX = 25  # claims kept in a recorded list (and recorded one by one)
 REMIT_MAX = 10
 
-# The BlazeMeter SV client is in Demo Control (bin/bzm_sv.py). "platform/bin/env run" sets DEMO_CONTROL_DIR.
+# The BlazeMeter SV client is in Demo Control (bin/bzm_sv.py). "bin/env run" sets DEMO_CONTROL_DIR.
 DEMO_CONTROL = Path(os.environ.get("DEMO_CONTROL_DIR") or ROOT.parent / "demo-control")
 sys.path.insert(0, str(DEMO_CONTROL / "bin"))
 try:
@@ -112,7 +112,7 @@ def T(name, method, url, *, body=None, status=200, ctype=JS, prio=5, headers=(),
     body_re: regular expressions on the raw body. delay = (lower, upper) ms, uniform."""
     text = "" if body is None else (body if isinstance(body, str) else dumps(body))
     text = text.replace('"correlationId":"rec-1"', f'"correlationId":"{CID}"')
-    if "}}}" in text:  # SV breaks such a template without an error (see the DriveLink upstreams README)
+    if "}}}" in text:  # SV breaks such a template without an error
         text = text.replace("}}}", "}} }")
     rh = {"Content-Type": ctype} if ctype and text else {}
     rh["X-Correlation-Id"] = CID
@@ -449,7 +449,7 @@ def http_json(method, url, body=None, token=None):
 
 
 def cmd_record():
-    gw = os.environ.get("GATEWAY_URL", "http://localhost:18080").rstrip("/")
+    gw = os.environ.get("GATEWAY_URL", "http://localhost:18200").rstrip("/")
     A = gw + BASE_API
     RECORDED.mkdir(parents=True, exist_ok=True)
     for old in RECORDED.glob("*.json"):
@@ -583,7 +583,7 @@ def fingerprint(d):
 
 
 def wait_answers(url):
-    """After RUNNING, the endpoint can answer 503 for some seconds (DriveLink upstreams README)."""
+    """After RUNNING, the endpoint can answer 503 for some seconds."""
     for _ in range(36):
         try:
             urllib.request.urlopen(urllib.request.Request(url + "/sv-ready-check", method="GET"), timeout=30)
@@ -614,7 +614,7 @@ def apply_target(target, txns):
     name, secret, what = TARGETS[target]
     service = sv().find_service(name)
     if service is None:
-        service = call("POST", "/services", {"name": name, "description": f"Arcwell Health: {what} (demos/arcwell/virtual-services/build.py)"})["result"]
+        service = call("POST", "/services", {"name": name, "description": f"Arcwell Health: {what} (virtual-services/build.py)"})["result"]
         print(f"[{target}] service {name}: {service['id']} (created)")
     else:
         print(f"[{target}] service {name}: {service['id']} (exists)")
@@ -623,7 +623,7 @@ def apply_target(target, txns):
     ids, create, updated = {}, [], 0
     for t in txns:
         body = {"name": t["name"], "type": "HTTP", "serviceId": sid, "tags": ["arcwell"],
-                "description": "build.py (demos/arcwell/virtual-services)", "dsl": dsl(t)}
+                "description": "virtual-services/build.py", "dsl": dsl(t)}
         old = existing.get(t["name"])
         if old is None:
             create.append(body)

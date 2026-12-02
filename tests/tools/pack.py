@@ -1,6 +1,6 @@
 """Make an Arcwell test data pack through the gateway and print its manifest.
 
-    GATEWAY_URL=http://localhost:18080 TEST_DATA_KEY=... python3 demos/arcwell/tests/tools/pack.py near-visit-limit --count 2
+    GATEWAY_URL=http://localhost:18200 TEST_DATA_KEY=... python3 tests/tools/pack.py near-visit-limit --count 2
 """
 import argparse
 

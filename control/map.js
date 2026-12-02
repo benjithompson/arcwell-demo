@@ -1,7 +1,7 @@
-/* Arcwell Health: the diagram of the second demo, drawn with the builders of map.js.
+/* Arcwell Health: the diagram of the demo, drawn with the builders of map.js (Demo Control).
    Architecture view: a staging environment. The portals and the BlazeMeter test on the left (no real clearinghouse
-   sends claim files to staging: the BlazeMeter test sends synthetic ones), the Arcwell platform in the middle (on the
-   gateway, Postgres and Kafka that it shares with DriveLink), the upstream dependencies on the right.
+   sends claim files to staging: the BlazeMeter test sends synthetic ones), the Arcwell platform in the middle (its
+   gateway, services, Postgres and Kafka), the upstream dependencies on the right.
    Layers view: one lane for each owner, with one Perforce product card in line with its lane. Delphix (data lane)
    is drawn as "not in this demo". */
 (function () {
@@ -19,9 +19,9 @@
   const rowY = (i) => ROW0 + i * ROWSTEP;
   const LANES = {
     front: { y: 16, h: 92, title: "FRONT ENDS", sub: "Digital team" },
-    entry: { y: 116, h: 76, title: "THE WAY IN", sub: "Shared with DriveLink" },
+    entry: { y: 116, h: 76, title: "THE WAY IN", sub: "Arcwell Platform team" },
     svc: { y: 200, h: 108, title: "SERVICES", sub: "One team for each service" },
-    data: { y: 316, h: 68, title: "DATA AND EVENTS", sub: "Shared with DriveLink" },
+    data: { y: 316, h: 68, title: "DATA AND EVENTS", sub: "Arcwell Platform team" },
     deps: { y: 392, h: 112, title: "DEPENDENCIES", sub: "Not under your control" },
   };
   // Upstream dependencies: id, y, tag, title
@@ -83,7 +83,7 @@
     node("pp", "a", "card", 28, 134, 156, 58, { tag: "DIGITAL TEAM", title: "Provider portal", sub: "Web · clinic staff" });
     node("load", "a", "card", 28, 236, 156, 58, { tag: "PERFORMANCE", title: "Load engines", sub: "Claim files · portal journeys", cls: "prod bzm" });
     node("tdsrc", "a", "card", 28, 326, 156, 58, { tag: "TEST DATA", title: "Data packs", sub: "Members and claim files", cls: "prod td" });
-    node("gw", "a", "card", 226, 72, 150, 304, { tag: "API PLATFORM TEAM", title: "API gateway", sub: "Shared with DriveLink", cls: "gw",
+    node("gw", "a", "card", 226, 72, 150, 304, { tag: "PLATFORM TEAM", title: "API gateway", sub: "nginx · the only way in", cls: "gw",
       lines: ["/arcwell → portal", "/arcwell/edi → EDI", "/arcwell/qe → data"], linesAt: 108 });
     node("pvs", "a", "chip", 396, 124, 148, 32, { tag: "BLAZEMETER SV · /arcwell/api", title: "arcwell-portal-api", cls: "vsn seamvs", compact: true });
     SERVICES.forEach(([id, name, team], i) => node(id, "a", "row", 580, rowY(i), 296, ROWH, { tag: team, title: name, cls: id === "rev" ? "svc notbuilt-row" : "svc" }));
@@ -92,8 +92,8 @@
     // and the bus right of it, so both layouts (with and without the API seam) keep the lines short.
     group("dbg", "a", 226, 394, 326, 104, "DATABASE", { cls: "g-db" });
     node("dlpx", "a", "card", 240, 422, 140, 64, { tag: "PERFORCE DELPHIX", title: "Masked copy", sub: "Of production", cls: "prod dlpx planned" });
-    node("store", "a", "card", 396, 422, 142, 64, { tag: "SHARED", title: "Postgres", sub: "4 Arcwell databases", cls: "plat" });
-    node("bus", "a", "card", 742, 422, 148, 64, { tag: "SHARED", title: "Kafka", sub: "Topics arcwell.*", cls: "busg" });
+    node("store", "a", "card", 396, 422, 142, 64, { tag: "PLATFORM", title: "Postgres", sub: "4 Arcwell databases", cls: "plat" });
+    node("bus", "a", "card", 742, 422, 148, 64, { tag: "PLATFORM", title: "Kafka", sub: "Topics arcwell.*", cls: "busg" });
     const VSN = { payer: "arcwell-payer-eligibility", npi: "arcwell-npi-registry", ch: "arcwell-clearinghouse", bank: "arcwell-bank-ach", rev: "arcwell-clinical-review" };
     const ALL = PARTNERS;
     for (const [id, y, tag, title] of ALL) {
@@ -160,10 +160,10 @@
     for (const [k, l] of Object.entries(LANES)) lane(k, l);
     node("l-mp", "l", "card", 212, 32, 260, 60, { tag: "DIGITAL TEAM", title: "Member portal", sub: "Members, many 65+" });
     node("l-pp", "l", "card", 484, 32, 260, 60, { tag: "DIGITAL TEAM", title: "Provider portal", sub: "Clinic front desks" });
-    node("o-gw", "l", "card", 212, 130, 532, 48, { tag: "SHARED WITH DRIVELINK", title: "API gateway", cls: "gw", liveRight: true });
+    node("o-gw", "l", "card", 212, 130, 532, 48, { tag: "PLATFORM TEAM", title: "API gateway", cls: "gw", liveRight: true });
     node("o-svc", "l", "card", 212, 214, 532, 80, { tag: "5 SERVICES", title: "Arcwell services", cls: "svc", liveRight: true });
     chips("o-svc", ["Digital", "Eligibility", "Network", "Claims", "Payments"], 226, 264);
-    node("o-data", "l", "card", 212, 330, 256, 40, { title: "Postgres and Kafka (shared)", cls: "plat", oneLine: true });
+    node("o-data", "l", "card", 212, 330, 256, 40, { title: "Postgres and Kafka", cls: "plat", oneLine: true });
     node("o-ext", "l", "card", 212, 406, 328, 84, { tag: "UPSTREAM DEPENDENCIES", title: "Health plans · Clearinghouse · Bank", sub: "", cls: "up", big: true });
     node("o-dev", "l", "card", 560, 406, 184, 84, { tag: "UTILIZATION MGMT TEAM", title: "clinical-review", sub: "", cls: "up" });
     node("perf", "l", "prod", 790, 16, 214, 92, { tag: "PERFECTO", title: "Portals break on devices", sub: "→ AI tests, real devices", cls: "prod perf" });

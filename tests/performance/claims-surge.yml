@@ -7,10 +7,10 @@
 # users share records. In BlazeMeter, BlazeMeter Test Data can generate the pack parameters instead.
 #
 # Properties (never commit their values):
-#   gateway_host, gateway_port, gateway_protocol   the public URL of the environment (platform/bin/env expose)
-#   test_data_key                                  platform/bin/env key --name <env>
+#   gateway_host, gateway_port, gateway_protocol   the public URL of the environment (bin/env expose)
+#   test_data_key                                  bin/env key --name <env>
 #
-#   bzt claims-surge.yml -o modules.jmeter.properties.gateway_host=localhost -o modules.jmeter.properties.gateway_port=18080 \
+#   bzt claims-surge.yml -o modules.jmeter.properties.gateway_host=localhost -o modules.jmeter.properties.gateway_port=18200 \
 #       -o modules.jmeter.properties.gateway_protocol=http -o modules.jmeter.properties.test_data_key=<key>
 execution:
   - scenario: edi-batches

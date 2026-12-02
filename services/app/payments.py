@@ -1,6 +1,6 @@
 """payments-service: provider payment cycles, ACH (EFT) credits and 835 remittance advice (ERA).
 
-Owner: Arcwell Payments team. Database: arcwell_payments (Postgres, shared with the DriveLink platform).
+Owner: Arcwell Payments team. Database: arcwell_payments (the Postgres of the environment).
 Event bus: reads arcwell.claims.adjudicated (Kafka). A reconciliation step in each cycle also asks claims-service
 for payable claims, so a lost event delays a payment but never loses it.
 Depends on: claims-service, the bank (ACH origination, partner) and the clearinghouse (835 delivery, partner).

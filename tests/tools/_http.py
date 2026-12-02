@@ -5,7 +5,7 @@ import sys
 import urllib.error
 import urllib.request
 
-GATEWAY = os.environ.get("GATEWAY_URL", "http://localhost:8000").rstrip("/")
+GATEWAY = os.environ.get("GATEWAY_URL", "http://localhost:18200").rstrip("/")
 KEY = os.environ.get("TEST_DATA_KEY", "")
 
 
