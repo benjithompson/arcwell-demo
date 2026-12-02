@@ -1,0 +1,29 @@
+# Environment state of Demo Control (bin/env): one env file per environment, with its secrets.
+.state/
+
+# Secrets (never commit)
+secrets.properties
+api-key.json
+.env
+.env.*
+*.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Node
+node_modules/
+
+# Build and load test output
+build/
+dist/
+*.jtl
+bzt-artifacts/
+
+# Editors and the OS
+.idea/
+.vscode/
+.DS_Store
