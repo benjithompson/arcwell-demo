@@ -19,7 +19,7 @@
     const SVC = { pbff: "arcwell-portal", mem: "arcwell-member", prv: "arcwell-provider", clm: "arcwell-claims", pay: "arcwell-payments" };
     const VSK = { payer: "payer", npi: "npi", ch: "clearinghouse", bank: "bank", rev: "clinical-review" }; // diagram node -> virtual service key
     const SUITE = M.perfecto?.suites?.[0]?.name || "", LOAD = M.blazemeter?.tests?.[0]?.name || "";
-    const PACKS = (M.resets || []).find((r) => r.type === "pack")?.params?.[0]?.options.length || 0;
+    const PACKS = (M.environment?.packs || []).length;
     const OV = () => map.view() === "layers";
     const word = { ok: "running", warn: "starting", err: "unhealthy", off: "stopped" };
 
@@ -255,8 +255,7 @@
 
     /* ---------- admin: every panel comes from the manifest (DemoKit) ---------- */
     function buildAdmin() {
-      kit.buildPages({ parts: `<section class="panel"><div><h2>Not available for Arcwell yet</h2>
-        <p class="sub">claims-service is the first candidate to test alone. It needs virtual services for member-service and provider-service first.</p></div></section>` });
+      kit.buildPages();
     }
     function updateAdmin() { kit.update(); }
 

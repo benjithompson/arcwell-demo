@@ -5,6 +5,7 @@
   "short": "Arcwell",
   "order": 2,
   "tagline": "Specialty health benefits: portals, EDI claims, provider payments",
+  "repo": "benjithompson/arcwell-demo",
   "environment": {
     "$comment": "The environment of the demo: bin/env builds each environment from these files. Paths are relative to this folder.",
     "compose": [
@@ -28,7 +29,15 @@
     "health": "/arcwell/api/v1/health",
     "packs": {
       "path": "/arcwell/qe/test-data/v1/packs",
-      "keyHeader": "X-Test-Data-Key"
+      "keyHeader": "X-Test-Data-Key",
+      "templates": [
+        "active-member",
+        "medicare-fitness",
+        "near-visit-limit",
+        "terminated-coverage",
+        "not-yet-enrolled",
+        "edi-batch"
+      ]
     },
     "publicUrlServices": [],
     "publicLinks": [
@@ -315,43 +324,6 @@
       "timeout": 900
     }
   ],
-  "resets": [
-    {
-      "key": "pack",
-      "title": "Make a data pack",
-      "type": "pack",
-      "needs": "env",
-      "button": "Make",
-      "desc": "Synthetic, linked records for one test case. The log shows the member IDs and the sign-in of each member.",
-      "params": [
-        {
-          "key": "template",
-          "label": "Template",
-          "options": [
-            "active-member",
-            "medicare-fitness",
-            "near-visit-limit",
-            "terminated-coverage",
-            "not-yet-enrolled",
-            "edi-batch"
-          ]
-        }
-      ],
-      "run": [
-        "{python}",
-        "tests/tools/pack.py",
-        "{param:template}",
-        "--count",
-        "1"
-      ],
-      "envVars": {
-        "GATEWAY_URL": "{gateway}",
-        "TEST_DATA_KEY": "{testDataKey}"
-      },
-      "timeout": 300
-    }
-  ],
-  "dataTitle": "Test data",
   "accounts": {
     "title": "Demo accounts",
     "note": "Synthetic data. The password of every account is demo-password.",
@@ -385,14 +357,22 @@
         "id": 16086137,
         "name": "arcwell-claims-surge",
         "title": "Claims surge load test",
-        "desc": "Clearinghouse 837P batches (5 users) and provider portal journeys (20 users) for 5 minutes. The engine runs on the private location next to the environment “arcwell”, so no tunnel is necessary. Script: tests/performance/claims-surge.yml.",
-        "why": "Start it in BlazeMeter, or with tests/performance/bzm.py run. It uses BlazeMeter engine time."
+        "desc": "Clearinghouse 837P batches (5 users) and provider portal journeys (20 users) for 5 minutes. Script: tests/performance/claims-surge.yml.",
+        "note": "The engine runs on the BlazeMeter private location on this machine (bzm-crane) and calls the environment “arcwell” on port 18200, so that environment must run."
       }
     ]
   },
   "perfecto": {
     "title": "AI tests of the portals",
-    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. The browser opens the public tunnel of staging. Steps: tests/perfecto/scenarios.md. Scenario 3 uses one visit of Daniel Kim each run. Reset in Demo Control, never in a scenario.",
+    "desc": "Three plain-language scenarios in Perforce Autonomous Testing, in Chrome on Windows 11: a member checks the visits left, a clinic checks eligibility, a clinic submits a claim. Step 1 of each scenario opens the public URL of an Arcwell environment. Steps: tests/perfecto/scenarios.md. Scenario 3 uses one visit of Daniel Kim each run. Reset in Demo Control, never in a scenario.",
+    "cloud": "demo",
+    "application": 466,
+    "environments": [
+      {
+        "id": 639,
+        "name": "Arcwell portal – Chrome desktop"
+      }
+    ],
     "suites": [
       {
         "id": 781,
@@ -403,8 +383,24 @@
         "name": "Arcwell Health – Smoke"
       }
     ],
-    "autonomous": "https://demo.autonomous-testing.perforce.com/application/466"
+    "publicUrl": true,
+    "workflow": {
+      "file": "arcwell-tests.yml",
+      "fields": {
+        "perfecto": "true",
+        "suite": "{suite}"
+      }
+    }
   },
+  "pipelines": [
+    {
+      "key": "pipeline",
+      "workflow": "arcwell-tests.yml",
+      "title": "Arcwell Health · Tests",
+      "desc": "Builds the Arcwell stack in a GitHub runner with bin/env and runs the API tests against it. About 6 minutes.",
+      "confirm": "GitHub Actions builds the Arcwell stack in a runner and runs the 13 API tests. It uses no devices and no engines."
+    }
+  ],
   "control": {
     "scripts": [
       "control/map.js",
